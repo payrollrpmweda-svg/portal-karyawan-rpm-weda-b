@@ -1,0 +1,2678 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Karyawan RPM WEDA</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{min-height:100vh;background:linear-gradient(135deg,#102c54,#1765a5);display:flex;justify-content:center;align-items:flex-start;padding:20px}
+.container{width:100%;max-width:1050px;background:#fff;border-radius:16px;padding:30px;box-shadow:0 15px 45px rgba(0,0,0,.2);margin:15px auto}
+.header{text-align:center;margin-bottom:25px}
+.company-logo{width:100px;height:100px;object-fit:contain;display:block;margin:0 auto 12px}
+h1{color:#153b65;font-size:22px;margin-bottom:8px}
+.subtitle{color:#777;font-size:13px}
+.tabs{display:flex;background:#edf2f8;padding:5px;border-radius:9px;margin-bottom:25px;gap:3px}
+.tab{flex:1;border:none;padding:12px 5px;cursor:pointer;border-radius:7px;background:transparent;color:#526477;font-weight:bold;font-size:12px}
+.tab.active{background:#174d83;color:white}
+.form-group{margin-bottom:15px}
+label{display:block;margin-bottom:7px;font-size:13px;color:#34495e;font-weight:bold}
+input,select{width:100%;padding:12px;border:1px solid #d6dee8;border-radius:8px;font-size:14px;outline:none;background:white}
+input:focus,select:focus{border-color:#1765a5;box-shadow:0 0 0 2px rgba(23,101,165,.1)}
+.btn{padding:13px 16px;background:#174d83;border:none;border-radius:8px;color:white;font-size:13px;font-weight:bold;cursor:pointer;margin-top:5px}
+.btn:hover{background:#10375f}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.btn-secondary{background:#68798b}
+.btn-secondary:hover{background:#4d5d6d}
+.btn-green{background:#18753b}
+.btn-green:hover{background:#125b2d}
+.btn-red{background:#b42318}
+.btn-red:hover{background:#8f1c14}
+.btn-small{padding:8px 10px;font-size:11px;margin:2px}
+.forgot-password-link{display:block;width:100%;margin-top:12px;border:0;background:transparent;color:#1765a5;font-size:12px;font-weight:bold;cursor:pointer;text-decoration:underline}.forgot-password-link:disabled{opacity:.6;cursor:not-allowed}
+.password-wrapper{display:flex;width:100%;position:relative}
+.password-wrapper input{flex:1;min-width:0;padding-right:75px}
+.toggle-password{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:none;background:#edf2f8;color:#174d83;border-radius:5px;padding:7px 9px;font-size:11px;font-weight:bold;cursor:pointer}
+.message{display:none;margin-top:17px;padding:12px;border-radius:8px;font-size:13px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-line}
+.message.error{display:block;background:#fff0f0;color:#b42318}
+.message.success{display:block;background:#eaf8ef;color:#18753b}
+.message.info{display:block;background:#edf5ff;color:#174d83}
+.footer{margin-top:25px;text-align:center;font-size:11px;color:#999;line-height:1.6}
+.hidden{display:none!important}
+.dashboard{margin-top:10px}
+.employee-info{background:#edf5ff;border-radius:10px;padding:15px;margin-bottom:15px;color:#174d83;line-height:1.6;font-size:13px}
+.employee-info strong{font-size:16px}
+.welcome-box{background:linear-gradient(135deg,#edf7ff,#f5f9ff);border:1px solid #d7e8f7;border-left:5px solid #18753b;border-radius:10px;padding:20px;margin-bottom:25px;line-height:1.7;color:#34495e}
+.welcome-box h2{color:#174d83;font-size:19px;margin-bottom:10px}
+.welcome-box p{font-size:13px;margin-bottom:8px}
+.welcome-box .welcome-period{color:#18753b;font-weight:bold}
+.welcome-box .welcome-closing{margin-top:12px;margin-bottom:0;color:#174d83;font-weight:bold}
+.section-title{color:#153b65;font-size:17px;margin-bottom:14px}
+.slip-item{border:1px solid #dce4ed;border-radius:9px;padding:14px;margin-bottom:12px}
+.slip-item strong{color:#153b65;font-size:14px}
+.slip-item p{color:#777;font-size:12px;margin:7px 0 12px}
+.download-btn{width:100%;padding:11px;background:#174d83;color:white;border:none;border-radius:7px;font-weight:bold;cursor:pointer}
+.download-btn:disabled{opacity:.6;cursor:not-allowed}
+.empty-slip{background:#f5f7fa;border-radius:9px;padding:20px;color:#777;font-size:13px;text-align:center;line-height:1.6}
+.admin-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.admin-top h2{color:#153b65;font-size:19px}
+.admin-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:25px}
+.stat-card{padding:18px;border-radius:10px;background:#edf5ff;border:1px solid #dce8f5}
+.stat-card p{font-size:12px;color:#64748b;margin-bottom:8px}
+.stat-card strong{color:#174d83;font-size:25px}
+.admin-section{border:1px solid #e1e7ef;border-radius:10px;padding:18px;margin-bottom:20px}
+.admin-section h3{color:#153b65;font-size:16px;margin-bottom:15px}
+.admin-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.admin-toolbar input{flex:1;min-width:180px}
+.admin-toolbar select{flex:0 1 190px;min-width:170px}
+/* Data karyawan: bilah geser horizontal di atas dan header tabel tetap terlihat */
+.employee-horizontal-scroll{width:100%;overflow-x:auto;overflow-y:hidden;height:18px;margin:2px 0 5px;border:1px solid #dce4ed;border-radius:6px;background:#f7f9fc}
+.employee-horizontal-scroll-inner{height:1px}
+.table-wrapper{width:100%;max-height:calc(100vh - 330px);min-height:260px;overflow:auto;border:1px solid #e1e7ef;border-radius:7px;overscroll-behavior:contain}
+.table-wrapper table{width:100%;min-width:1050px}
+.table-wrapper thead th{position:sticky;top:0;z-index:5;background:#edf2f8;box-shadow:0 1px 0 #d8e0e9}
+table{border-collapse:collapse;width:100%;min-width:850px;font-size:12px}
+th,td{padding:11px 9px;border-bottom:1px solid #e7ebf0;text-align:left;vertical-align:middle}
+th{background:#edf2f8;color:#174d83;white-space:nowrap}
+td{color:#445466}
+.status{display:inline-block;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:bold;white-space:nowrap}
+.status-active{background:#e6f7ec;color:#18753b}
+.status-inactive{background:#fff0f0;color:#b42318}
+.status-pending{background:#fff6df;color:#946200}
+.form-panel{background:#f7f9fc;border:1px solid #dce4ed;border-radius:10px;padding:18px;margin-bottom:20px}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 15px}
+.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.help-text{color:#778494;font-size:11px;line-height:1.5;margin-top:6px}
+.admin-identity{background:#edf5ff;color:#174d83;padding:12px;border-radius:8px;font-size:13px;margin-bottom:18px}
+.activation-info{background:#edf5ff;color:#174d83;border-radius:9px;padding:14px;font-size:12px;line-height:1.6;margin-bottom:18px}
+.sync-info{background:#edf5ff;border:1px solid #dce8f5;border-radius:9px;padding:13px;color:#174d83;font-size:12px;line-height:1.6;margin-bottom:15px}
+.sync-actions{display:flex;gap:8px;flex-wrap:wrap}
+.sync-actions .btn{margin-top:0}
+.sync-result{display:none;margin-top:15px;padding:14px;border-radius:8px;font-size:13px;line-height:1.7;white-space:pre-line}
+.sync-result.success{display:block;background:#eaf8ef;color:#18753b}
+.sync-result.error{display:block;background:#fff0f0;color:#b42318}
+.sync-result.info{display:block;background:#edf5ff;color:#174d83}
+/* Ringkasan pratinjau email slip */
+.email-preview-card{background:#fff;border:1px solid #dce4ed;border-radius:11px;padding:16px;color:#263648;white-space:normal;line-height:1.5}
+.email-preview-heading{font-size:14px;font-weight:800;letter-spacing:.35px;color:#153b65;margin:0 0 5px}
+.email-preview-period{font-size:12px;color:#64748b;margin:0 0 14px}
+.email-preview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.email-preview-item{border:1px solid #e5eaf0;border-radius:9px;padding:11px 12px;background:#f8fafc;min-width:0}
+.email-preview-item.primary{background:#edf5ff;border-color:#cfe0f3}
+.email-preview-item.warning{background:#fff8e8;border-color:#f3e1b6}
+.email-preview-label{display:block;font-size:11px;color:#64748b;margin-bottom:4px}
+.email-preview-value{display:block;font-size:21px;font-weight:800;color:#20364f;font-variant-numeric:tabular-nums}
+.email-preview-item.primary .email-preview-value{color:#174d83}
+.email-preview-item.warning .email-preview-value{color:#946200}
+.email-preview-note{margin:13px 0 0;padding:10px 12px;border-radius:8px;background:#f0f7f2;color:#25633b;font-size:12px;line-height:1.55}
+@media(max-width:520px){.email-preview-grid{grid-template-columns:1fr 1fr}.email-preview-card{padding:12px}.email-preview-value{font-size:19px}}
+.announcement-targets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin:8px 0 14px}.announcement-targets label{display:flex;align-items:center;gap:8px;font-weight:normal;margin:0}.announcement-targets input{width:auto}.announcement-admin-item{border:1px solid #d8e7f5;border-left:4px solid #3b82b8;border-radius:9px;padding:14px;margin:11px 0;background:linear-gradient(110deg,#f0f7ff 0%,#ffffff 85%);box-shadow:0 2px 7px rgba(23,77,131,.06)}.announcement-admin-item strong{color:#174d83;font-size:14px}.announcement-admin-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.whatsapp-help{display:block;width:100%;padding:13px 16px;margin-top:12px;background:#187d43;color:white;text-align:center;text-decoration:none;border-radius:8px;font-size:13px;font-weight:bold}
+.whatsapp-help:hover{background:#125f33}
+.whatsapp-note{text-align:center;font-size:11px;color:#778494;line-height:1.5;margin-top:8px}
+
+/* NOTIFIKASI KARYAWAN */
+.notification-area{position:relative;margin:0 0 15px}
+.notification-bell{display:inline-flex;align-items:center;gap:9px;border:1px solid #cbdced;background:#f5f9ff;color:#174d83;border-radius:9px;padding:10px 14px;font-size:12px;font-weight:bold;cursor:pointer}
+.notification-bell:hover{background:#eaf3ff}
+.notification-count{display:inline-flex;align-items:center;justify-content:center;min-width:21px;height:21px;padding:0 6px;border-radius:20px;background:#b42318;color:#fff;font-size:11px}
+.notification-panel{margin-top:9px;border:1px solid #dce4ed;border-radius:10px;padding:14px;background:#fff;box-shadow:0 5px 18px rgba(23,77,131,.08)}
+.notification-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.notification-panel-head h3{font-size:14px;color:#153b65}
+.notification-refresh{border:1px solid #d6dee8;background:#f5f7fa;color:#174d83;border-radius:6px;padding:7px 10px;font-size:11px;font-weight:bold;cursor:pointer}
+.notification-item{border:1px solid #e1e8f0;border-left:4px solid #9aa9b8;border-radius:8px;padding:11px 12px;margin:8px 0;background:#fff}
+.notification-item.unread{border-left-color:#18753b;background:#f5fbf7}
+.notification-item strong{display:block;color:#174d83;font-size:12px;margin-bottom:5px}
+.notification-item p{font-size:12px;color:#536477;line-height:1.55;margin:4px 0}
+.notification-meta{font-size:10px!important;color:#8491a0!important}
+.notification-read{border:0;background:transparent;color:#1765a5;font-size:11px;font-weight:bold;padding:5px 0;cursor:pointer}
+.notification-read:disabled{opacity:.5;cursor:wait}
+.notification-empty{padding:14px;text-align:center;color:#7b8794;background:#f6f8fa;border-radius:7px;font-size:12px}
+
+/* DASHBOARD KARYAWAN */
+.employee-dashboard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 24px}
+.employee-card{border:1px solid #dce4ed;border-radius:11px;padding:17px;background:#fff;min-width:0}
+.employee-card h3{color:#153b65;font-size:14px;margin-bottom:13px}
+.employee-card p{font-size:12px;color:#536477;line-height:1.7;overflow-wrap:anywhere;margin:4px 0}
+.employee-card .big-value{font-size:22px;font-weight:bold;color:#18753b;margin:6px 0 4px;overflow-wrap:anywhere}
+.profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 16px}
+.profile-field{border-bottom:1px solid #edf0f4;padding:5px 0;min-width:0}
+.profile-field span{display:block;color:#8390a0;font-size:10px;margin-bottom:3px}
+.profile-field strong{font-size:12px;color:#34495e;overflow-wrap:anywhere}
+.bpjs-field{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #edf0f4;padding:10px 0;min-width:0}.bpjs-field:last-child{border-bottom:0}.bpjs-field-content{min-width:0;flex:1}.bpjs-field-label{display:block;color:#8390a0;font-size:11px;margin-bottom:5px}.bpjs-field-value{display:block;color:#34495e;font-size:13px;font-weight:bold;overflow-wrap:anywhere}.bpjs-copy-button{flex:0 0 auto;border:0;background:transparent;color:#64748b;padding:6px 8px;border-radius:6px;font-size:19px;line-height:1;cursor:pointer}.bpjs-copy-button:hover{background:#f1f5f9;color:#174d83}.bpjs-copy-button:focus-visible{outline:2px solid #1765a5;outline-offset:2px}.bpjs-copy-button.copied{color:#18753b}
+ .phone-form{display:flex;gap:6px;align-items:center;margin-top:9px;max-width:420px}
+.phone-form input{min-width:0;flex:1;padding:8px 10px;font-size:12px}
+.phone-form .btn{margin:0;white-space:nowrap;padding:7px 10px;font-size:11px}
+.phone-edit-line{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.phone-edit-button{border:1px solid #d6dee8;background:#edf5ff;color:#174d83;border-radius:5px;padding:3px 7px;font-size:11px;cursor:pointer}
+.phone-edit-button:hover{background:#dcecff}
+.phone-edit-actions{display:flex;gap:5px}
+.chart-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.chart-row{display:grid;grid-template-columns:92px minmax(0,1fr) 105px;gap:8px;align-items:center;font-size:11px;color:#536477}
+.chart-track{height:12px;border-radius:20px;background:#edf2f8;overflow:hidden}
+.chart-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#1765a5,#36a1ce);min-width:2px}
+.chart-amount{text-align:right;font-weight:bold;color:#174d83;white-space:nowrap}
+.announcement-item{padding:13px 15px;margin:10px 0;border:1px solid #dce9f5;border-left:4px solid #3b82b8;border-radius:9px;background:#f3f8fd;box-shadow:0 2px 6px rgba(23,77,131,.04)}
+.announcement-item:last-child{border-bottom:1px solid #dce9f5}
+.announcement-item strong{font-size:13px;color:#174d83;display:block;margin-bottom:6px}
+.announcement-item p{white-space:pre-line;color:#425466}
+.dashboard-subtitle{font-size:11px;color:#8390a0;margin-top:-8px;margin-bottom:10px}
+@media(max-width:650px){.employee-dashboard-grid{grid-template-columns:1fr}.profile-grid{grid-template-columns:1fr 1fr}.phone-form{flex-wrap:wrap}.phone-form .btn{width:auto}.chart-row{grid-template-columns:75px minmax(0,1fr) 90px;font-size:10px}}
+
+@media(max-width:650px){
+body{padding:8px}
+.container{padding:20px 15px;margin:5px auto}
+.admin-cards{grid-template-columns:repeat(2,1fr)}
+.form-grid{grid-template-columns:1fr}
+.admin-top{align-items:flex-start}
+.admin-top .btn{width:100%}
+.tab{font-size:10px;padding:11px 3px}
+.sync-actions .btn{width:100%}
+.admin-toolbar input,.admin-toolbar select{flex:1 1 100%;min-width:100%}
+}
+
+/* DASHBOARD BARU RPM WEDA - MENU 7 LAYANAN */
+#employeeDashboard{max-width:100%;color:#172b4d}
+.employee-topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border:1px solid #e4eaf2;border-radius:14px;background:#fff;margin-bottom:20px}
+.employee-brand{display:flex;align-items:center;gap:13px;min-width:0}
+.employee-brand img{width:58px;height:48px;object-fit:contain}
+.employee-brand-title{font-weight:800;color:#174d83;font-size:17px;line-height:1.35}
+.employee-brand-title small{display:block;color:#758399;font-size:12px;font-weight:500}
+.employee-top-actions{display:flex;align-items:center;gap:10px}
+.employee-top-actions .notification-area{margin:0}
+.employee-top-actions .notification-bell{font-size:20px;padding:9px 12px;border:0;background:#f3f7fc}
+.employee-profile-chip{display:flex;align-items:center;gap:7px;color:#174d83;font-size:12px;font-weight:bold;background:#f3f7fc;padding:9px 12px;border-radius:24px}
+.employee-info{background:#f1f6ff;border:1px solid #dce8f8;padding:12px 16px;margin-bottom:15px}
+.employee-info p{font-size:12px}
+.welcome-box{margin-bottom:20px;background:linear-gradient(110deg,#f2f7ff,#fff);border:1px solid #dce7f5;border-left:4px solid #2466c5;padding:17px 19px}
+.welcome-box h2{font-size:20px;margin-bottom:4px}.welcome-box p{margin:0;font-size:13px}
+.employee-menu-heading{font-size:15px;color:#183b64;font-weight:800;letter-spacing:.4px;margin:0 0 12px}
+.employee-menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.employee-menu-card{display:flex;align-items:flex-start;gap:13px;text-align:left;padding:17px 15px;border:1px solid #e0e6ee;border-radius:13px;background:#fff;min-height:105px;cursor:pointer;transition:.18s;box-shadow:0 2px 8px rgba(23,55,90,.035)}
+.employee-menu-card:hover,.employee-menu-card:focus{border-color:#8db4eb;box-shadow:0 5px 16px rgba(23,77,131,.10);transform:translateY(-1px);outline:none}
+.employee-menu-icon{width:42px;height:42px;flex:0 0 42px;display:flex;align-items:center;justify-content:center;border-radius:12px;font-size:22px;font-weight:bold}
+.employee-menu-card strong{display:block;color:#193b63;font-size:14px;margin:2px 0 6px}
+.employee-menu-card small{display:block;color:#718096;font-size:11px;line-height:1.45}
+.menu-blue .employee-menu-icon{background:#eaf2ff;color:#2466c5}.menu-teal .employee-menu-icon{background:#e6f8f4;color:#159b8b}.menu-purple .employee-menu-icon{background:#f1ebff;color:#8054c7}.menu-orange .employee-menu-icon{background:#fff2e5;color:#d97706}.menu-red .employee-menu-icon{background:#fff0f0;color:#dc4444}.menu-cyan .employee-menu-icon{background:#e8f7fa;color:#16869a}.menu-violet .employee-menu-icon{background:#f1eeff;color:#7252c7}
+.employee-service-panel{border:1px solid #e1e8f0;border-radius:13px;padding:18px;margin:0 0 16px;background:#fff}
+.employee-service-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
+.employee-service-head h3{color:#174d83;font-size:17px}
+.employee-back{border:1px solid #d7e1ed;background:#f7f9fc;color:#174d83;border-radius:8px;padding:8px 11px;font-size:12px;font-weight:bold;cursor:pointer}
+.employee-service-panel .employee-card{margin:0 0 13px}
+.employee-service-panel .employee-card:last-child{margin-bottom:0}
+.employee-service-panel .section-title{margin-top:16px}
+.employee-guide-empty{border:1px dashed #cbd8e8;border-radius:11px;padding:25px 16px;text-align:center;background:#f8fbff;color:#61738a;line-height:1.7;font-size:13px}
+.employee-guide-empty strong{display:block;color:#174d83;font-size:15px;margin-bottom:5px}
+.employee-contact-card{background:#f3f8ff;border:1px solid #dce9f8;border-radius:12px;padding:20px;text-align:center}
+.employee-contact-card .contact-symbol{font-size:36px;margin-bottom:8px}
+.employee-contact-card h4{color:#174d83;font-size:16px;margin-bottom:7px}
+.employee-contact-card p{color:#66768a;font-size:13px;line-height:1.6}
+.employee-contact-link{display:inline-block;margin-top:14px;background:#168447;color:#fff;text-decoration:none;padding:12px 20px;border-radius:9px;font-size:13px;font-weight:bold}
+.employee-logout-row{text-align:right;margin:18px 0 5px}
+@media(max-width:600px){.employee-topbar{padding:11px}.employee-brand img{width:46px;height:40px}.employee-brand-title{font-size:14px}.employee-profile-chip{display:none}.employee-menu-grid{gap:9px}.employee-menu-card{padding:13px 10px;min-height:100px;gap:9px}.employee-menu-icon{width:36px;height:36px;flex-basis:36px;font-size:19px}.employee-menu-card strong{font-size:12px}.employee-menu-card small{font-size:10px}.employee-service-panel{padding:13px}}
+
+.form-subtitle{grid-column:1/-1;margin:10px 0 0;padding:9px 12px;border-left:4px solid #1765a5;background:#f1f6fb;color:#174d83;font-size:12px;letter-spacing:.5px}
+#employeeAdminForm .form-grid{row-gap:10px}
+#employeeAdminForm .form-actions{margin-top:18px}
+@media(max-width:650px){.form-subtitle{margin-top:6px}}
+
+/* ADMIN MULTI-HALAMAN RPM */
+#adminDashboard{margin:0;max-width:none}
+.admin-layout{display:flex;min-height:calc(100vh - 40px);margin:-30px;border-radius:16px;overflow:visible;background:#f4f7fb}
+.admin-sidebar{width:245px;flex:0 0 245px;background:linear-gradient(180deg,#102e57,#173f70);color:#fff;padding:22px 14px;display:flex;flex-direction:column;position:sticky;top:0;align-self:flex-start;height:100vh;max-height:100vh;overflow-y:auto;z-index:100}
+.admin-brand{display:flex;align-items:center;gap:11px;padding:5px 8px 20px;border-bottom:1px solid rgba(255,255,255,.25);margin-bottom:18px}
+.admin-brand img{width:62px;height:62px;object-fit:contain;background:#fff;border-radius:12px;padding:4px}
+.admin-brand strong{display:block;font-size:15px;line-height:1.3}.admin-brand small{display:block;font-size:10px;color:#c8d9ef;margin-top:4px}
+.admin-nav{display:grid;gap:6px}.admin-nav button{width:100%;border:0;border-radius:9px;padding:12px 11px;background:transparent;color:#eaf2ff;text-align:left;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:11px}
+.admin-nav button:hover{background:rgba(255,255,255,.12)}.admin-nav button.active{background:#2875d0;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.14)}
+.admin-nav-icon{width:22px;text-align:center;font-size:17px}.admin-sidebar-foot{margin-top:auto;border-top:1px solid rgba(255,255,255,.25);padding:15px 8px 0;font-size:11px;color:#d7e5f5;line-height:1.5;overflow-wrap:anywhere}
+.admin-main{flex:1;min-width:0;padding:24px 26px 18px}.admin-main-head{display:flex;align-items:center;justify-content:space-between;gap:15px;background:linear-gradient(110deg,#dcecff,#eef5ff);border:1px solid #d3e3f7;border-radius:13px;padding:17px 20px;margin-bottom:20px}
+.admin-main-head h2{font-size:20px;color:#153b65;margin-bottom:4px}.admin-main-head p{font-size:12px;color:#526b87}.admin-main-head .admin-head-logo{display:none}
+.admin-identity{margin-bottom:14px}.admin-top{display:none}.admin-top h2{display:none}
+.admin-page{display:none}.admin-page.active{display:block}.admin-page.admin-cards.active{display:grid}
+.admin-section{background:#fff;margin-bottom:0;min-height:220px}
+.admin-main .footer{margin-top:20px}
+@media(max-width:850px){.admin-layout{margin:-30px;min-height:calc(100vh - 40px)}.admin-sidebar{width:205px;flex-basis:205px}.admin-main{padding:18px}}
+@media(max-width:650px){.admin-layout{display:block;margin:-18px;min-height:calc(100vh - 40px);border-radius:12px;overflow:visible}.admin-sidebar{width:100%;height:auto;max-height:none;overflow:visible;padding:10px 12px;position:sticky;top:0;z-index:100}.admin-brand{padding:2px 4px 10px;margin-bottom:9px}.admin-brand img{width:42px;height:42px}.admin-nav{display:flex;overflow-x:auto;gap:6px;padding-bottom:3px}.admin-nav button{width:auto;flex:0 0 auto;white-space:nowrap;padding:10px;font-size:11px}.admin-nav-icon{width:auto}.admin-sidebar-foot{display:none}.admin-main{padding:13px}.admin-main-head{padding:13px}.admin-main-head h2{font-size:17px}.admin-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-section{padding:13px}.admin-top{margin-bottom:10px}}
+
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <img src="logo%20rpm.png" alt="Logo PT RPM WEDA" class="company-logo">
+    <h1>PORTAL KARYAWAN</h1>
+    <p class="subtitle">PT RPM WEDA</p>
+  </div>
+
+  <div class="tabs" id="loginTabs">
+    <button class="tab active" id="employeeTab" type="button" onclick="showLogin('employee')">KARYAWAN</button>
+    <button class="tab" id="activationTab" type="button" onclick="showLogin('activation')">AKTIVASI AKUN</button>
+    <button class="tab" id="adminTab" type="button" onclick="showLogin('admin')">ADMIN</button>
+  </div>
+
+  <form id="employeeForm">
+    <div class="form-group">
+      <label for="employeeEmail">Email Pribadi</label>
+      <input type="email" id="employeeEmail" placeholder="Masukkan email pribadi" autocomplete="username" required>
+    </div>
+    <div class="form-group">
+      <label for="employeePassword">Password</label>
+      <div class="password-wrapper">
+        <input type="password" id="employeePassword" placeholder="Masukkan password" autocomplete="current-password" required>
+        <button type="button" class="toggle-password" onclick="togglePasswordVisibility('employeePassword',this)">LIHAT</button>
+      </div>
+    </div>
+    <button class="btn" id="employeeLoginButton" type="submit" style="width:100%">LOGIN KARYAWAN</button>
+    <button type="button" id="forgotPasswordButton" class="forgot-password-link">LUPA PASSWORD?</button>
+  </form>
+
+  <form id="activationForm" class="hidden">
+    <div class="activation-info">
+      <strong>AKTIVASI AKUN PERTAMA KALI</strong><br>
+      Pilih perusahaan/kelompok, masukkan Nomor ID dan NIK yang terdaftar, lalu masukkan email pribadi yang masih aktif. Setelah mendaftar, Anda akan menerima tautan verifikasi. Klik tautan tersebut untuk mengaktifkan akun secara otomatis.
+    </div>
+
+    <div class="form-group">
+      <label for="activationTenant">Perusahaan</label>
+      <select id="activationTenant" required>
+        <option value="">-- PILIH PERUSAHAAN --</option>
+        <option value="HFNC">Huafei</option>
+        <option value="HXRI">Huaxiang</option>
+        <option value="HNNM">Huaneng</option>
+        <option value="RPM">Manajemen RPM</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="activationNomorId">Nomor ID</label>
+      <input type="text" id="activationNomorId" inputmode="numeric" maxlength="10" placeholder="Contoh: 001" autocomplete="off" required>
+      <p class="help-text">Masukkan angka Nomor ID sesuai data karyawan. Untuk Manajemen RPM, format akun menjadi RPM-001, RPM-002, dan seterusnya.</p>
+    </div>
+
+    <div class="form-group">
+      <label for="activationNik">NIK</label>
+      <input type="text" id="activationNik" inputmode="numeric" maxlength="16" placeholder="Masukkan 16 digit NIK" autocomplete="off" required>
+    </div>
+
+    <div class="form-group">
+      <label for="activationEmail">Email Pribadi</label>
+      <input type="email" id="activationEmail" maxlength="254" placeholder="Contoh: nama@gmail.com" autocomplete="email" required>
+      <p class="help-text">Gunakan email pribadi yang aktif dan dapat dibuka. Email ini akan menjadi username login Anda.</p>
+    </div>
+
+    <div class="form-group">
+      <label for="activationPassword">Buat Password</label>
+      <div class="password-wrapper">
+        <input type="password" id="activationPassword" minlength="6" placeholder="Buat password minimal 6 karakter" autocomplete="new-password" required>
+        <button type="button" class="toggle-password" onclick="togglePasswordVisibility('activationPassword',this)">LIHAT</button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="activationPasswordConfirm">Konfirmasi Password</label>
+      <div class="password-wrapper">
+        <input type="password" id="activationPasswordConfirm" minlength="6" placeholder="Masukkan ulang password" autocomplete="new-password" required>
+        <button type="button" class="toggle-password" onclick="togglePasswordVisibility('activationPasswordConfirm',this)">LIHAT</button>
+      </div>
+    </div>
+
+    <button class="btn btn-green" id="activationButton" type="submit" style="width:100%">AKTIVASI AKUN SEKARANG</button>
+    <p class="whatsapp-note">Mengalami kendala saat aktivasi akun?</p>
+    <a class="whatsapp-help" href="https://wa.me/6281244253248?text=Silakan%20jelaskan%20kendala%20aktivasi%20akun%20Anda%20secara%20singkat%20dan%20jelas.%20Hindari%20mengirim%20pesan%20berulang%20(spam)." target="_blank" rel="noopener noreferrer">
+      HUBUNGI ADMIN VIA WHATSAPP
+    </a>
+  </form>
+
+  <section id="passwordResetPanel" class="hidden">
+    <div class="activation-info">
+      <strong>GANTI PASSWORD</strong><br>
+      Masukkan password baru untuk akun Anda. Password minimal 6 karakter.
+    </div>
+    <form id="passwordResetForm">
+      <div class="form-group">
+        <label for="newPassword">Password Baru</label>
+        <div class="password-wrapper">
+          <input type="password" id="newPassword" minlength="6" autocomplete="new-password" placeholder="Masukkan password baru" required>
+          <button type="button" class="toggle-password" onclick="togglePasswordVisibility('newPassword',this)">LIHAT</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="confirmNewPassword">Konfirmasi Password Baru</label>
+        <div class="password-wrapper">
+          <input type="password" id="confirmNewPassword" minlength="6" autocomplete="new-password" placeholder="Ulangi password baru" required>
+          <button type="button" class="toggle-password" onclick="togglePasswordVisibility('confirmNewPassword',this)">LIHAT</button>
+        </div>
+      </div>
+      <button class="btn btn-green" id="saveNewPasswordButton" type="submit" style="width:100%">SIMPAN PASSWORD BARU</button>
+    </form>
+    <div id="passwordResetSuccess" class="hidden">
+      <p class="help-text" style="margin:12px 0">Password Anda berhasil diubah. Silakan kembali ke halaman login untuk masuk menggunakan password baru.</p>
+      <button type="button" id="returnToLoginButton" class="btn" style="width:100%">KEMBALI KE HALAMAN LOGIN</button>
+    </div>
+  </section>
+
+  <form id="adminForm" class="hidden">
+    <div class="form-group">
+      <label for="adminEmail">Email Admin</label>
+      <input type="email" id="adminEmail" placeholder="Masukkan email Admin" autocomplete="username" required>
+    </div>
+    <div class="form-group">
+      <label for="adminPassword">Password Admin</label>
+      <div class="password-wrapper">
+        <input type="password" id="adminPassword" placeholder="Masukkan password Admin" autocomplete="current-password" required>
+        <button type="button" class="toggle-password" onclick="togglePasswordVisibility('adminPassword',this)">LIHAT</button>
+      </div>
+    </div>
+    <button class="btn" id="adminLoginButton" type="submit" style="width:100%">LOGIN ADMIN</button>
+  </form>
+
+  <div id="employeeDashboard" class="dashboard hidden">
+    <div class="employee-topbar">
+      <div class="employee-brand">
+        <img src="logo%20rpm.png" alt="Logo RPM">
+        <div class="employee-brand-title">PORTAL KARYAWAN<small>RPM WEDA</small></div>
+      </div>
+      <div class="employee-top-actions">
+        <div class="notification-area">
+          <button type="button" id="notificationBell" class="notification-bell" aria-expanded="false" aria-controls="notificationPanel" title="Notifikasi">
+            <span aria-hidden="true">🔔</span><span id="notificationCount" class="notification-count hidden">0</span>
+          </button>
+          <div id="notificationPanel" class="notification-panel hidden">
+            <div class="notification-panel-head"><h3>NOTIFIKASI ANDA</h3><button type="button" id="refreshNotifications" class="notification-refresh">MUAT ULANG</button></div>
+            <div id="notificationList"><div class="notification-empty">Memuat notifikasi...</div></div>
+          </div>
+        </div>
+        <div class="employee-profile-chip"><span>👤</span><span id="employeeName">Nama Karyawan</span></div>
+      </div>
+    </div>
+    <strong id="employeeNameLegacy" class="hidden">Nama Karyawan</strong>
+    <div id="employeeWelcome" class="welcome-box"><h2>Selamat datang, Karyawan</h2><p>Akses informasi pribadi dan layanan perusahaan Anda.</p></div>
+
+    <h3 class="employee-menu-heading">MENU UTAMA</h3>
+    <div id="employeeMainMenu" class="employee-menu-grid">
+      <button class="employee-menu-card menu-blue" type="button" data-employee-view="profile"><span class="employee-menu-icon">♙</span><span><strong>Profil Karyawan</strong><small>Data pribadi dan pekerjaan</small></span></button>
+      <button class="employee-menu-card menu-teal" type="button" data-employee-view="bank"><span class="employee-menu-icon">▣</span><span><strong>Informasi Rekening</strong><small>Data rekening gaji</small></span></button>
+      <button class="employee-menu-card menu-purple" type="button" data-employee-view="bpjs"><span class="employee-menu-icon">✓</span><span><strong>Informasi BPJS</strong><small>BPJS Kesehatan dan Ketenagakerjaan</small></span></button>
+      <button class="employee-menu-card menu-orange" type="button" data-employee-view="salary"><span class="employee-menu-icon">▤</span><span><strong>Slip Gaji</strong><small>Riwayat dan unduhan slip</small></span></button>
+      <button class="employee-menu-card menu-red" type="button" data-employee-view="announcements"><span class="employee-menu-icon">♢</span><span><strong>Pengumuman</strong><small>Informasi terbaru perusahaan</small></span></button>
+      <button class="employee-menu-card menu-cyan" type="button" data-employee-view="guide"><span class="employee-menu-icon">▣</span><span><strong>Panduan Karyawan</strong><small>Dokumen dan pedoman kerja</small></span></button>
+      <button class="employee-menu-card menu-violet" type="button" data-employee-view="contact"><span class="employee-menu-icon">☏</span><span><strong>Hubungi Admin</strong><small>Bantuan dan pertanyaan kepada Admin</small></span></button>
+    </div>
+
+    <section id="employeeView-profile" class="employee-service-panel hidden">
+      <div class="employee-service-head"><h3>PROFIL KARYAWAN</h3><button class="employee-back" type="button" data-back-menu>← Menu Utama</button></div>
+      <div id="employeeProfile" class="profile-grid"><div class="empty-slip">Memuat profil karyawan...</div></div>
+      <form id="phoneUpdateForm" class="phone-form hidden"><input type="tel" id="employeePhoneInput" maxlength="20" placeholder="Masukkan nomor HP terbaru" aria-label="Nomor HP terbaru" required><div class="phone-edit-actions"><button class="btn btn-green" id="savePhoneButton" type="submit">SIMPAN</button><button class="btn btn-secondary" id="cancelPhoneEdit" type="button">BATAL</button></div></form>
+      <p id="phoneUpdateInfo" class="help-text">Nomor HP dapat diperbarui melalui ikon edit.</p>
+    </section>
+
+    <section id="employeeView-bank" class="employee-service-panel hidden">
+      <div class="employee-service-head"><h3>INFORMASI REKENING</h3><button class="employee-back" type="button" data-back-menu>← Menu Utama</button></div>
+      <div id="bankInformation"><p>Memuat informasi rekening...</p></div>
+    </section>
+
+    <section id="employeeView-bpjs" class="employee-service-panel hidden">
+      <div class="employee-service-head"><h3>INFORMASI BPJS</h3><button class="employee-back" type="button" data-back-menu>← Menu Utama</button></div>
+      <div id="bpjsInformation"><p>Memuat informasi BPJS...</p></div>
+    </section>
+
+    <section id="employeeView-salary" class="employee-service-panel hidden">
+      <div class="employee-service-head"><h3>SLIP GAJI</h3><button class="employee-back" type="button" data-back-menu>← Menu Utama</button></div>
+      <div class="employee-card"><h3>PENGHASILAN BERSIH TERAKHIR</h3><div id="latestNetPay" class="big-value">Belum tersedia</div><p id="latestNetPayPeriod">Belum ada nominal gaji bersih.</p></div>
+      <div class="employee-card"><h3>GRAFIK PENGHASILAN BERSIH</h3><p class="dashboard-subtitle">Berdasarkan nominal gaji bersih yang tercatat pada riwayat slip.</p><div id="incomeChart" class="chart-list"><p>Memuat grafik...</p></div></div>
+      <h2 class="section-title">RIWAYAT SLIP GAJI</h2><div id="slipList"><div class="empty-slip">Memuat data slip gaji...</div></div>
+    </section>
+
+    <section id="employeeView-announcements" class="employee-service-panel hidden">
+      <div class="employee-service-head"><h3>PENGUMUMAN PERUSAHAAN</h3><button class="employee-back" type="button" data-back-menu>← Menu Utama</button></div>
+      <div id="employeeAnnouncements"><p>Memuat pengumuman...</p></div>
+    </section>
+
+    <section id="employeeView-guide" class="employee-service-panel hidden">
+      <div class="employee-service-head"><h3>PANDUAN KARYAWAN</h3><button class="employee-back" type="button" data-back-menu>← Menu Utama</button></div>
+      <div class="employee-guide-empty"><strong>Dokumen Panduan Karyawan</strong>Daftar panduan akan ditampilkan di halaman ini setelah fitur pengelolaan dokumen terhubung dan diuji pada backend. Saat ini belum ada dokumen yang dapat ditampilkan.</div>
+    </section>
+
+    <section id="employeeView-contact" class="employee-service-panel hidden">
+      <div class="employee-service-head"><h3>HUBUNGI ADMIN</h3><button class="employee-back" type="button" data-back-menu>← Menu Utama</button></div>
+      <div class="employee-contact-card"><div class="contact-symbol">🎧</div><h4>Butuh bantuan?</h4><p>Hubungi Admin RPM WEDA untuk pertanyaan mengenai data karyawan, rekening, BPJS, atau slip gaji.</p><a class="employee-contact-link" href="https://wa.me/6281244253248" target="_blank" rel="noopener">Hubungi Admin</a></div>
+    </section>
+    <div class="employee-logout-row"><button class="btn btn-secondary" type="button" onclick="logoutKaryawan()">KELUAR</button></div>
+  </div>
+
+  <div id="adminDashboard" class="dashboard hidden">
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <div class="admin-brand">
+          <img src="logo%20rpm.png" alt="Logo PT Resontolufu Perkasa Mandiri">
+          <span><strong>PORTAL RPM WEDA</strong><small>ADMIN PAYROLL</small></span>
+        </div>
+        <nav class="admin-nav" aria-label="Menu Admin">
+          <button type="button" class="active" data-admin-page="dashboard" onclick="bukaHalamanAdmin('dashboard',this)"><span class="admin-nav-icon">▦</span>Dashboard</button>
+          <button type="button" data-admin-page="sync" onclick="bukaHalamanAdmin('sync',this)"><span class="admin-nav-icon">↻</span>Sinkronisasi Slip Gaji</button>
+          <button type="button" data-admin-page="email" onclick="bukaHalamanAdmin('email',this)"><span class="admin-nav-icon">✉</span>Pemberitahuan Email</button>
+          <button type="button" data-admin-page="import" onclick="bukaHalamanAdmin('import',this)"><span class="admin-nav-icon">⇩</span>Impor Data Massal</button>
+          <button type="button" data-admin-page="announcements" onclick="bukaHalamanAdmin('announcements',this)"><span class="admin-nav-icon">⚑</span>Kelola Pengumuman</button>
+          <button type="button" data-admin-page="addEmployee" onclick="bukaHalamanAdmin('addEmployee',this)"><span class="admin-nav-icon">♙</span>Tambah Karyawan</button>
+          <button type="button" data-admin-page="employees" onclick="bukaHalamanAdmin('employees',this)"><span class="admin-nav-icon">♟</span>Data Karyawan</button>
+        </nav>
+        <div class="admin-sidebar-foot">PT Resontolufu Perkasa Mandiri<br>Sistem Informasi Karyawan RPM WEDA</div>
+      </aside>
+      <main class="admin-main">
+        <div class="admin-main-head"><div><h2 id="adminPageTitle">DASHBOARD ADMIN</h2><p id="adminPageSubtitle">Ringkasan data karyawan dan slip gaji perusahaan.</p></div><button class="btn btn-secondary" type="button" onclick="logoutAdmin()">KELUAR</button></div>
+    <div class="admin-identity">
+      <strong>ADMIN</strong>
+      <p id="adminIdentity"></p>
+      <p>Hak akses Admin telah diverifikasi.</p>
+    </div>
+    <div class="admin-top">
+      <h2>DASHBOARD ADMIN</h2>
+      <button class="btn btn-secondary" type="button" onclick="logoutAdmin()">KELUAR</button>
+    </div>
+
+    <div class="admin-cards admin-page active" data-admin-content="dashboard">
+      <div class="stat-card"><p>Total Karyawan</p><strong id="statTotal">0</strong></div>
+      <div class="stat-card"><p>Karyawan Aktif</p><strong id="statAktif">0</strong></div>
+      <div class="stat-card"><p>Karyawan Tidak Aktif</p><strong id="statTidakAktif">0</strong></div>
+      <div class="stat-card"><p>Akun Aktif</p><strong id="statAkunAktif">0</strong></div>
+      <div class="stat-card"><p>Belum Aktivasi</p><strong id="statBelumAktivasi">0</strong></div>
+      <div class="stat-card"><p>Total Slip Gaji</p><strong id="statSlip">0</strong></div>
+    </div>
+
+    <div class="admin-section admin-page" data-admin-content="sync">
+      <h3>SINKRONISASI SLIP GAJI</h3>
+      <div class="sync-info">Pilih kategori perusahaan dan bulan gaji. Sistem hanya akan memproses folder Google Drive sesuai kedua pilihan tersebut. Data slip periode atau kategori lainnya tidak dihapus.</div>
+      <div class="form-group">
+        <label for="syncJenisSelect">Kategori Perusahaan</label>
+        <select id="syncJenisSelect" required>
+          <option value="">-- PILIH KATEGORI --</option>
+          <option value="TENANT">TENANT</option>
+          <option value="MANAJEMEN">MANAJEMEN RPM</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="syncPeriodSelect">Bulan Gaji</label>
+        <select id="syncPeriodSelect"><option value="">Memuat daftar bulan gaji...</option></select>
+        <p class="help-text" id="syncPeriodInfo">Daftar bulan gaji diambil dari folder Google Drive. Pastikan kategori perusahaan dipilih sebelum sinkronisasi.</p>
+      </div>
+      <div class="sync-actions">
+        <button class="btn btn-secondary" type="button" id="refreshPeriodButton" onclick="muatDaftarPeriodeSinkronisasi()">MUAT ULANG DAFTAR BULAN</button>
+        <button class="btn btn-green" type="button" id="syncPeriodButton" onclick="jalankanSinkronisasiPeriode()">SINKRONKAN BULAN TERPILIH</button>
+      </div>
+      <div id="syncResult" class="sync-result"></div>
+    </div>
+
+    <div class="admin-section admin-page" data-admin-content="email" id="emailSlipNoticeSection">
+      <h3>KIRIM PEMBERITAHUAN SLIP GAJI VIA EMAIL</h3>
+      <div class="sync-info">Pengiriman dilakukan secara manual oleh Admin. Email hanya berisi pemberitahuan dan tautan menuju portal; file PDF slip gaji tidak dilampirkan.</div>
+      <div class="form-group">
+        <label for="emailSlipPeriodSelect">Periode Gaji</label>
+        <select id="emailSlipPeriodSelect"><option value="">Memuat periode...</option></select>
+      </div>
+      <div class="sync-actions">
+        <button class="btn btn-secondary" type="button" id="refreshEmailSlipPeriodButton" onclick="muatDaftarPeriodeEmailSlipAdmin()">MUAT ULANG PERIODE</button>
+        <button class="btn" type="button" id="previewEmailSlipButton" onclick="pratinjauEmailSlipMassal()">PERIKSA PENERIMA</button>
+        <button class="btn btn-green" type="button" id="sendEmailSlipButton" onclick="kirimEmailSlipMassal()" disabled>KIRIM EMAIL PEMBERITAHUAN</button>
+      </div>
+      <div id="emailSlipNoticeResult" class="sync-result"></div>
+      <p class="help-text">Sistem hanya mengirim kepada karyawan berstatus AKTIF, akun berstatus AKTIF, memiliki email, dan memiliki slip pada periode yang dipilih. Penerima yang sudah berhasil diberi tahu untuk periode yang sama tidak akan dikirimi ulang.</p>
+    </div>
+
+    <div class="admin-section admin-page" data-admin-content="import" id="bulkImportAdminSection">
+      <h3>UNDUH TEMPLATE & IMPOR DATA MASSAL</h3>
+      <div class="sync-info">Unduh template Excel sesuai database, isi datanya, lalu unggah kembali. Sistem menampilkan preview terlebih dahulu. Data tidak akan disimpan sebelum Admin menekan tombol konfirmasi.</div>
+      <div class="form-group"><label for="bulkImportType">Jenis Database</label><select id="bulkImportType"><option value="karyawan">Database karyawan (16 kolom template)</option><option value="rekening">Database Rekening (8 kolom template)</option><option value="gaji">Input Gaji Bersih (3 kolom template)</option></select></div>
+      <div class="sync-actions"><button class="btn btn-secondary" type="button" id="downloadImportTemplateButton" onclick="unduhTemplateImporAdmin()">UNDUH TEMPLATE EXCEL</button></div>
+      <div class="form-group"><label for="bulkImportFile">Pilih file Excel (.xlsx)</label><input type="file" id="bulkImportFile" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></div>
+      <div class="sync-actions"><button class="btn" type="button" id="previewBulkImportButton" onclick="pratinjauImporMassalAdmin()">UNGGAH & LIHAT PREVIEW</button><button class="btn btn-green" type="button" id="confirmBulkImportButton" onclick="konfirmasiImporMassalAdmin()" disabled>KONFIRMASI & PROSES IMPOR</button></div>
+      <div id="bulkImportResult" class="sync-result" aria-live="polite"></div>
+      <div id="bulkImportPreview"></div>
+      <p class="help-text">Maksimal 1.000 baris per proses. Template Excel: Database karyawan 16 kolom, Database Rekening 8 kolom, dan Input Gaji Bersih 3 kolom (tanpa kolom No). Kolom No pada Google Sheets dibuat otomatis oleh sistem. Nomor ID ganda dan baris tidak valid ditandai dan tidak diproses. Data lama tidak pernah dihapus; sel kosong pada file impor mempertahankan nilai lama.</p>
+    </div>
+
+    <div class="admin-section admin-page" data-admin-content="announcements" id="announcementAdminSection">
+      <h3>KELOLA PENGUMUMAN</h3>
+      <form id="announcementAdminForm" class="form-panel">
+        <input type="hidden" id="announcementRow">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="announcementTitle">Judul Pengumuman</label>
+            <input type="text" id="announcementTitle" maxlength="150" placeholder="Masukkan judul pengumuman" required>
+          </div>
+          <div class="form-group">
+            <label for="announcementDate">Tanggal Pengumuman</label>
+            <input type="date" id="announcementDate" required>
+          </div>
+          <div class="form-group">
+            <label for="announcementExpiry">Tanggal Berakhir (opsional)</label>
+            <input type="date" id="announcementExpiry">
+          </div>
+          <div class="form-group">
+            <label for="announcementStatus">Status</label>
+            <select id="announcementStatus"><option value="AKTIF">AKTIF</option><option value="NONAKTIF">NONAKTIF</option></select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="announcementBody">Isi Pengumuman</label>
+          <textarea id="announcementBody" rows="5" maxlength="10000" placeholder="Tuliskan isi pengumuman..." required></textarea>
+        </div>
+        <label>Target Perusahaan (bisa pilih lebih dari satu)</label>
+        <div class="announcement-targets">
+          <label><input type="checkbox" name="announcementTarget" value="SEMUA"> SEMUA PERUSAHAAN</label>
+          <label><input type="checkbox" name="announcementTarget" value="TENANT"> TENANT (semua tenant)</label>
+          <label><input type="checkbox" name="announcementTarget" value="MANAJEMEN RPM"> MANAJEMEN RPM</label>
+          <label><input type="checkbox" name="announcementTarget" value="HUAFEI"> HUAFEI</label>
+          <label><input type="checkbox" name="announcementTarget" value="HUANENG"> HUANENG</label>
+          <label><input type="checkbox" name="announcementTarget" value="HUAXIANG"> HUAXIANG</label>
+        </div>
+        <p class="help-text">TENANT mencakup Huafei, Huaneng, dan Huaxiang. Jika memilih SEMUA PERUSAHAAN, jangan pilih target lain.</p>
+        <div class="form-actions">
+          <button class="btn btn-green" id="saveAnnouncementButton" type="submit">SIMPAN PENGUMUMAN</button>
+          <button class="btn btn-secondary hidden" id="cancelAnnouncementEdit" type="button" onclick="resetFormPengumuman()">BATAL EDIT</button>
+          <button class="btn btn-secondary" type="button" onclick="muatDaftarPengumumanAdmin()">MUAT ULANG</button>
+        </div>
+      </form>
+      <div id="announcementAdminMessage" class="help-text">Memuat daftar pengumuman...</div>
+      <div id="announcementAdminList"></div>
+    </div>
+
+    <div class="admin-section admin-page" data-admin-content="addEmployee">
+      <h3 id="formKaryawanTitle">TAMBAH KARYAWAN BARU</h3>
+      <div id="formKaryawan" class="form-panel">
+        <form id="employeeAdminForm">
+          <div class="help-text" style="margin-bottom:14px">Form mengikuti struktur Database karyawan. Kolom No dibuat otomatis. Email dan status akun dikelola terpisah pada AKUN KARYAWAN.</div>
+          <h4 class="form-subtitle">IDENTITAS KARYAWAN</h4>
+          <div class="form-grid">
+            <div class="form-group"><label for="formNik">NIK</label><input type="text" id="formNik" inputmode="numeric" maxlength="16" placeholder="16 digit NIK" required></div>
+            <div class="form-group"><label for="formNomorId">Nomor ID</label><input type="text" id="formNomorId" placeholder="Contoh: HFNCRPM001" required></div>
+            <div class="form-group"><label for="formNama">Nama Karyawan</label><input type="text" id="formNama" maxlength="100" placeholder="Nama lengkap sesuai identitas" required></div>
+            <div class="form-group"><label for="formJabatan">Jabatan</label><input type="text" id="formJabatan" maxlength="100" placeholder="Jabatan karyawan" required></div>
+            <div class="form-group"><label for="formStatus">Status Karyawan</label><select id="formStatus" required><option value="AKTIF">AKTIF</option><option value="TIDAK AKTIF">TIDAK AKTIF</option></select></div>
+            <div class="form-group"><label for="formStatusKontrak">Status Kontrak</label><select id="formStatusKontrak"><option value="PKWT">PKWT</option><option value="PKWTT">PKWTT</option><option value="HARIAN">HARIAN</option><option value="BORONGAN">BORONGAN</option><option value="LAINNYA">LAINNYA</option></select></div>
+          </div>
+          <h4 class="form-subtitle">DATA PRIBADI</h4>
+          <div class="form-grid">
+            <div class="form-group"><label for="formTempatLahir">Tempat Lahir</label><input type="text" id="formTempatLahir" maxlength="100"></div>
+            <div class="form-group"><label for="formTanggalLahir">Tanggal Lahir</label><input type="date" id="formTanggalLahir"></div>
+            <div class="form-group"><label for="formJenisKelamin">Jenis Kelamin</label><select id="formJenisKelamin"><option value="">Pilih jenis kelamin</option><option value="LAKI-LAKI">LAKI-LAKI</option><option value="PEREMPUAN">PEREMPUAN</option></select></div>
+            <div class="form-group"><label for="formNomorHp">Nomor HP</label><input type="tel" id="formNomorHp" maxlength="20" placeholder="08xxxxxxxxxx"></div>
+            <div class="form-group"><label for="formDoh">DOH (Date of Hire)</label><input type="date" id="formDoh"></div>
+            <div class="form-group"><label for="formStatusPerkawinan">Status Perkawinan</label><select id="formStatusPerkawinan"><option value="">Pilih status perkawinan</option><option value="BELUM MENIKAH">BELUM MENIKAH</option><option value="MENIKAH">MENIKAH</option><option value="CERAI HIDUP">CERAI HIDUP</option><option value="CERAI MATI">CERAI MATI</option></select></div>
+            <div class="form-group"><label for="formTanggungan">Kode PTKP / Tanggungan (PPh 21)</label><input type="text" id="formTanggungan" maxlength="20" placeholder="Contoh: TK/0, K/0, K/1, K/2, K/3" autocomplete="off"><small>Masukkan kode PTKP sesuai data payroll. Kode lama akan tetap ditampilkan dan disimpan.</small></div>
+          </div>
+          <h4 class="form-subtitle">JAMINAN SOSIAL & KONTRAK</h4>
+          <div class="form-grid">
+            <div class="form-group"><label for="formBpjsKesehatan">Nomor BPJS Kesehatan</label><input type="text" id="formBpjsKesehatan" maxlength="30"></div>
+            <div class="form-group"><label for="formBpjsKetenagakerjaan">Nomor BPJS Ketenagakerjaan</label><input type="text" id="formBpjsKetenagakerjaan" maxlength="30"></div>
+            <div class="form-group"><label for="formTanggalBerakhirKontrak">Tanggal Berakhir Kontrak</label><input type="date" id="formTanggalBerakhirKontrak"></div>
+          </div>
+          <div class="form-actions"><button class="btn btn-green" id="saveEmployeeButton" type="submit">SIMPAN KARYAWAN</button><button class="btn btn-secondary hidden" id="cancelEditButton" type="button" onclick="batalEditKaryawan()">BATAL EDIT</button></div>
+          <p class="help-text" id="formHelp">Karyawan baru akan memiliki status akun Belum Aktivasi. Akun dibuat melalui proses aktivasi karyawan.</p>
+        </form>
+      </div>
+    </div>
+
+    <div class="admin-section admin-page" data-admin-content="employees">
+      <h3>DATA KARYAWAN</h3>
+      <div class="admin-toolbar">
+        <input type="text" id="searchEmployee" placeholder="Cari nama, Nomor ID, NIK, jabatan, email...">
+        <select id="filterPerusahaanKaryawan" aria-label="Filter perusahaan">
+          <option value="SEMUA">SEMUA PERUSAHAAN</option>
+          <option value="RPM">MANAJEMEN RPM</option>
+          <option value="HUAFEI">HUAFEI</option>
+          <option value="HUAXIANG">HUAXIANG</option>
+          <option value="HUANENG">HUANENG</option>
+        </select>
+        <select id="filterStatusAkun" aria-label="Filter status aktivasi">
+          <option value="SEMUA">SEMUA AKUN</option>
+          <option value="AKTIF">SUDAH AKTIVASI</option>
+          <option value="BELUM">BELUM AKTIVASI</option>
+        </select>
+        <button class="btn" type="button" onclick="muatDaftarKaryawan()">CARI</button>
+        <button class="btn btn-secondary" type="button" onclick="resetPencarian()">RESET</button>
+      </div>
+      <div id="employeeTableMessage" class="help-text">Memuat data karyawan...</div>
+      <div class="employee-horizontal-scroll" id="employeeHorizontalScroll" aria-label="Geser tabel data karyawan ke kiri atau kanan">
+        <div class="employee-horizontal-scroll-inner" id="employeeHorizontalScrollInner"></div>
+      </div>
+      <div class="table-wrapper" id="employeeTableWrapper">
+        <table id="employeeDataTable">
+          <thead><tr><th>No.</th><th>Nomor ID</th><th>NIK</th><th>Nama</th><th>Jabatan</th><th>Status</th><th>Email Pribadi</th><th>Status Akun</th><th>Aksi</th></tr></thead>
+          <tbody id="employeeTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="message" class="message"></div>
+  <div class="footer">PT RPM WEDA<br>Sistem Informasi Slip Gaji Karyawan</div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+let bulkImportPreviewToken=null;
+const API_URL="https://portal-b-rpm-weda.payrollrpmweda.workers.dev";
+
+const firebaseConfig={
+  apiKey:"AIzaSyD_Xw_FICO4MTWySmd6RJeTq3TH5Q488gQ",
+  authDomain:"portal-karyawan-rpm-weda.firebaseapp.com",
+  projectId:"portal-karyawan-rpm-weda",
+  storageBucket:"portal-karyawan-rpm-weda.firebasestorage.app",
+  messagingSenderId:"938160625057",
+  appId:"1:938160625057:web:e602024807f8df20d6a7e0"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth();
+
+let employeeIdToken=null;
+let employeeTokenExpiresAt=0;
+let adminIdToken=null;
+let modeEditKaryawan=false;
+
+async function apiRequest(data){
+  let response;
+  try{
+    response=await fetch(API_URL,{
+      method:"POST",
+      redirect:"follow",
+      headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify(data)
+    });
+  }catch(error){
+    throw new Error("Tidak dapat terhubung ke backend. Periksa koneksi internet.");
+  }
+  if(!response.ok)throw new Error("Backend memberikan respons HTTP "+response.status);
+  let result;
+  try{result=await response.json()}catch(error){throw new Error("Respons backend tidak dapat dibaca.")}
+  if(!result.success)throw new Error(result.message||"Permintaan gagal.");
+  return result;
+}
+
+function togglePasswordVisibility(inputId,button){
+  const input=document.getElementById(inputId);
+  if(!input)return;
+  if(input.type==="password"){
+    input.type="text";
+    button.textContent="SEMBUNYIKAN";
+    button.setAttribute("aria-label","Sembunyikan password");
+  }else{
+    input.type="password";
+    button.textContent="LIHAT";
+    button.setAttribute("aria-label","Tampilkan password");
+  }
+}
+
+async function ambilTokenAdmin(){
+  if(!auth.currentUser){
+    adminIdToken=null;
+    throw new Error("Sesi Admin tidak tersedia. Silakan login kembali.");
+  }
+  adminIdToken=await auth.currentUser.getIdToken();
+  return adminIdToken;
+}
+
+// Posisi scroll disimpan per halaman agar perpindahan menu tidak menghilangkan posisi baca.
+const posisiScrollAdmin=Object.create(null);
+const posisiScrollKaryawan=Object.create(null);
+let halamanAdminAktif="dashboard";
+let halamanKaryawanAktif="menu";
+
+function resetPosisiScrollAdmin(){
+  Object.keys(posisiScrollAdmin).forEach(function(kunci){delete posisiScrollAdmin[kunci];});
+  halamanAdminAktif="dashboard";
+}
+
+function resetPosisiScrollKaryawan(){
+  Object.keys(posisiScrollKaryawan).forEach(function(kunci){delete posisiScrollKaryawan[kunci];});
+  halamanKaryawanAktif="menu";
+}
+
+function bacaPosisiScroll(){
+  return Math.max(0,window.scrollY||window.pageYOffset||document.documentElement.scrollTop||0);
+}
+
+function pulihkanPosisiScroll(posisi){
+  const target=Math.max(0,Number(posisi)||0);
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      window.scrollTo({top:target,behavior:"auto"});
+    });
+  });
+}
+
+function bukaHalamanAdmin(nama,tombol){
+  const posisiSekarang=bacaPosisiScroll();
+  if(halamanAdminAktif)posisiScrollAdmin[halamanAdminAktif]=posisiSekarang;
+  const posisiTujuan=Object.prototype.hasOwnProperty.call(posisiScrollAdmin,nama)
+    ?posisiScrollAdmin[nama]
+    :posisiSekarang;
+
+  document.querySelectorAll("[data-admin-content]").forEach(function(halaman){
+    halaman.classList.toggle("active",halaman.getAttribute("data-admin-content")===nama);
+  });
+  document.querySelectorAll(".admin-nav button[data-admin-page]").forEach(function(item){
+    item.classList.toggle("active",item.getAttribute("data-admin-page")===nama);
+  });
+  const judul={dashboard:"DASHBOARD ADMIN",sync:"SINKRONISASI SLIP GAJI",email:"PEMBERITAHUAN EMAIL",import:"IMPOR DATA MASSAL",announcements:"KELOLA PENGUMUMAN",addEmployee:"TAMBAH KARYAWAN",employees:"DATA KARYAWAN"};
+  const subjudul={dashboard:"Ringkasan data karyawan dan slip gaji perusahaan.",sync:"Pilih kategori perusahaan dan periode untuk sinkronisasi slip.",email:"Kirim pemberitahuan slip gaji kepada karyawan.",import:"Unggah data menggunakan template Excel.",announcements:"Buat dan kelola pengumuman perusahaan.",addEmployee:"Masukkan informasi karyawan baru.",employees:"Cari, lihat, dan kelola data karyawan."};
+  document.getElementById("adminPageTitle").textContent=judul[nama]||"ADMIN RPM WEDA";
+  document.getElementById("adminPageSubtitle").textContent=subjudul[nama]||"";
+  halamanAdminAktif=nama;
+  pulihkanPosisiScroll(posisiTujuan);
+}
+
+function showLogin(type){
+  document.getElementById("employeeForm").classList.toggle("hidden",type!=="employee");
+  document.getElementById("activationForm").classList.toggle("hidden",type!=="activation");
+  document.getElementById("adminForm").classList.toggle("hidden",type!=="admin");
+  document.getElementById("employeeTab").classList.toggle("active",type==="employee");
+  document.getElementById("activationTab").classList.toggle("active",type==="activation");
+  document.getElementById("adminTab").classList.toggle("active",type==="admin");
+  clearMessage();
+}
+
+function showMessage(text,type){
+  const message=document.getElementById("message");
+  message.textContent=text;
+  message.className="message "+type;
+}
+function clearMessage(){
+  const message=document.getElementById("message");
+  message.textContent="";
+  message.className="message";
+}
+function hanyaAngka(input){input.value=input.value.replace(/\D/g,"")}
+
+
+function tampilkanMenuUtamaKaryawan(){
+  const posisiSekarang=bacaPosisiScroll();
+  if(halamanKaryawanAktif)posisiScrollKaryawan[halamanKaryawanAktif]=posisiSekarang;
+  const posisiTujuan=Object.prototype.hasOwnProperty.call(posisiScrollKaryawan,"menu")
+    ?posisiScrollKaryawan.menu
+    :posisiSekarang;
+
+  document.getElementById("employeeMainMenu").classList.remove("hidden");
+  document.querySelectorAll(".employee-service-panel").forEach(function(panel){panel.classList.add("hidden");});
+  halamanKaryawanAktif="menu";
+  pulihkanPosisiScroll(posisiTujuan);
+}
+function bukaLayananKaryawan(nama){
+  const posisiSekarang=bacaPosisiScroll();
+  if(halamanKaryawanAktif)posisiScrollKaryawan[halamanKaryawanAktif]=posisiSekarang;
+  const posisiTujuan=Object.prototype.hasOwnProperty.call(posisiScrollKaryawan,nama)
+    ?posisiScrollKaryawan[nama]
+    :posisiSekarang;
+
+  document.getElementById("employeeMainMenu").classList.add("hidden");
+  document.querySelectorAll(".employee-service-panel").forEach(function(panel){panel.classList.add("hidden");});
+  const panel=document.getElementById("employeeView-"+nama);
+  if(panel)panel.classList.remove("hidden");
+  halamanKaryawanAktif=nama;
+  pulihkanPosisiScroll(posisiTujuan);
+}
+document.querySelectorAll("[data-employee-view]").forEach(function(button){
+  button.addEventListener("click",function(){bukaLayananKaryawan(button.getAttribute("data-employee-view"));});
+});
+document.querySelectorAll("[data-back-menu]").forEach(function(button){button.addEventListener("click",tampilkanMenuUtamaKaryawan);});
+
+document.getElementById("activationNomorId").addEventListener("input",function(){hanyaAngka(this)});
+document.getElementById("activationNik").addEventListener("input",function(){hanyaAngka(this)});
+document.getElementById("formNik").addEventListener("input",function(){hanyaAngka(this)});
+
+function ambilNilaiUrutanPeriode(bulanGaji){
+  const teks=String(bulanGaji||"").trim().toLowerCase().replace(/\s+/g," ");
+  const cocok=teks.match(/^([a-z]+)\s+(\d{4})$/);
+  if(!cocok)return null;
+  const namaBulan=cocok[1],tahun=Number(cocok[2]);
+  const daftarBulan={jan:1,januari:1,feb:2,februari:2,mar:3,maret:3,apr:4,april:4,mei:5,jun:6,juni:6,jul:7,juli:7,agu:8,agt:8,agustus:8,sep:9,september:9,okt:10,oktober:10,nov:11,november:11,des:12,desember:12};
+  const bulan=daftarBulan[namaBulan];
+  if(!bulan||!tahun)return null;
+  return tahun*100+bulan;
+}
+
+function tampilkanSambutanKaryawan(namaKaryawan,daftarSlip){
+  const welcome=document.getElementById("employeeWelcome");
+  welcome.replaceChildren();
+  const nama=document.createElement("h2");
+  nama.textContent="Selamat datang, "+(namaKaryawan||"Karyawan");
+  const pesan=document.createElement("p");
+  pesan.textContent="Akses informasi pribadi dan layanan perusahaan Anda.";
+  welcome.append(nama,pesan);
+}
+
+/************************************************************
+ * AKTIVASI AKUN - EMAIL PRIBADI
+ ************************************************************/
+const PORTAL_LOGIN_URL="https://payrollrpmweda-svg.github.io/portal-karyawan-rpm-weda-b/";
+
+async function prosesCallbackAktivasiEmail(){
+  const params=new URLSearchParams(window.location.search);
+  const tiket=params.get("activationTicket");
+  if(!tiket)return;
+  showLogin("employee");
+  showMessage("Memeriksa verifikasi email dan mengaktifkan akun Anda. Mohon tunggu...","info");
+  try{
+    const result=await apiRequest({action:"selesaikanAktivasiDenganTicket",tiketAktivasi:tiket});
+    document.getElementById("employeeEmail").value="";
+    history.replaceState(null,"",PORTAL_LOGIN_URL);
+    showLogin("employee");
+    showMessage((result.message||"Email berhasil diverifikasi dan akun sudah aktif.")+" Silakan login menggunakan email dan password Anda.","success");
+  }catch(error){
+    history.replaceState(null,"",PORTAL_LOGIN_URL);
+    showLogin("employee");
+    showMessage("Verifikasi email telah dibuka, tetapi aktivasi otomatis belum berhasil: "+error.message+" Jika masalah berlanjut, hubungi Admin Payroll.","error");
+  }
+}
+
+let passwordResetOobCode=null;
+
+async function prosesCallbackResetPassword(){
+  const params=new URLSearchParams(window.location.search);
+  const mode=params.get("mode");
+  const oobCode=params.get("oobCode");
+  if(mode!=="resetPassword")return;
+
+  document.getElementById("loginTabs").classList.add("hidden");
+  document.getElementById("employeeForm").classList.add("hidden");
+  document.getElementById("activationForm").classList.add("hidden");
+  document.getElementById("adminForm").classList.add("hidden");
+  document.getElementById("passwordResetPanel").classList.remove("hidden");
+  document.getElementById("passwordResetForm").classList.remove("hidden");
+  document.getElementById("passwordResetSuccess").classList.add("hidden");
+
+  if(!oobCode){showMessage("Tautan reset password tidak lengkap. Silakan minta tautan reset password yang baru.","error");return;}
+  showMessage("Memeriksa tautan reset password. Mohon tunggu...","info");
+  try{
+    await auth.verifyPasswordResetCode(oobCode);
+    passwordResetOobCode=oobCode;
+    clearMessage();
+  }catch(error){
+    passwordResetOobCode=null;
+    showMessage("Tautan reset password tidak valid atau sudah kedaluwarsa. Silakan kembali ke halaman login dan minta tautan reset password yang baru.","error");
+    document.getElementById("passwordResetForm").classList.add("hidden");
+    const kembali=document.createElement("button");
+    kembali.type="button";
+    kembali.className="btn";
+    kembali.style.width="100%";
+    kembali.textContent="KEMBALI KE HALAMAN LOGIN";
+    kembali.addEventListener("click",kembaliKeHalamanLogin,{once:true});
+    document.getElementById("passwordResetPanel").appendChild(kembali);
+  }
+}
+
+function kembaliKeHalamanLogin(){
+  passwordResetOobCode=null;
+  history.replaceState(null,"",PORTAL_LOGIN_URL);
+  document.getElementById("passwordResetPanel").classList.add("hidden");
+  document.getElementById("passwordResetForm").reset();
+  document.getElementById("passwordResetSuccess").classList.add("hidden");
+  const tombolTambahan=document.getElementById("passwordResetPanel").querySelector("button:not(#saveNewPasswordButton):not(#returnToLoginButton)");
+  if(tombolTambahan)tombolTambahan.remove();
+  document.getElementById("loginTabs").classList.remove("hidden");
+  showLogin("employee");
+  showMessage("Silakan login menggunakan password baru Anda.","success");
+}
+
+document.getElementById("passwordResetForm").addEventListener("submit",async function(event){
+  event.preventDefault();
+  const password=document.getElementById("newPassword").value;
+  const konfirmasi=document.getElementById("confirmNewPassword").value;
+  const button=document.getElementById("saveNewPasswordButton");
+  clearMessage();
+  if(!passwordResetOobCode){showMessage("Tautan reset password tidak tersedia. Silakan minta tautan baru.","error");return;}
+  if(password.length<6){showMessage("Password minimal 6 karakter.","error");return;}
+  if(password!==konfirmasi){showMessage("Konfirmasi password tidak sama.","error");return;}
+  button.disabled=true;
+  button.textContent="MENYIMPAN PASSWORD...";
+  try{
+    await auth.confirmPasswordReset(passwordResetOobCode,password);
+    passwordResetOobCode=null;
+    document.getElementById("passwordResetForm").classList.add("hidden");
+    document.getElementById("passwordResetSuccess").classList.remove("hidden");
+    showMessage("Password berhasil diubah.","success");
+  }catch(error){
+    let pesan="Password belum berhasil diubah. Silakan coba kembali.";
+    if(error.code==="auth/expired-action-code"||error.code==="auth/invalid-action-code")pesan="Tautan reset password sudah tidak berlaku. Silakan minta tautan reset password yang baru.";
+    else if(error.code==="auth/weak-password")pesan="Password terlalu lemah. Gunakan minimal 6 karakter.";
+    showMessage(pesan,"error");
+  }finally{
+    button.disabled=false;
+    button.textContent="SIMPAN PASSWORD BARU";
+  }
+});
+
+document.getElementById("returnToLoginButton").addEventListener("click",kembaliKeHalamanLogin);
+
+document.getElementById("activationForm").addEventListener("submit",async function(event){
+  event.preventDefault();
+  const tenant=document.getElementById("activationTenant").value;
+  const nomorIdInput=document.getElementById("activationNomorId").value.trim();
+  const nomorId=tenant==="RPM"?"RPM-"+nomorIdInput:tenant+"-RPM-"+nomorIdInput;
+  const nik=document.getElementById("activationNik").value.trim();
+  const email=document.getElementById("activationEmail").value.trim().toLowerCase();
+  const password=document.getElementById("activationPassword").value;
+  const passwordConfirm=document.getElementById("activationPasswordConfirm").value;
+  const button=document.getElementById("activationButton");
+  clearMessage();
+  if(!["HFNC","HXRI","HNNM","RPM"].includes(tenant)){showMessage("Silakan pilih perusahaan.","error");return;}
+  if(!/^\d{1,10}$/.test(nomorIdInput)){showMessage("Nomor ID harus berupa angka 1–10 digit.","error");return;}
+  if(!/^\d{16}$/.test(nik)){showMessage("NIK harus terdiri dari 16 digit angka.","error");return;}
+  if(email.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){showMessage("Format email pribadi tidak valid.","error");return;}
+  if(password.length<6){showMessage("Password minimal 6 karakter.","error");return;}
+  if(password!==passwordConfirm){showMessage("Konfirmasi password tidak sama.","error");return;}
+  button.disabled=true;button.textContent="MENYIAPKAN AKTIVASI...";
+  let signedInForVerification=false;
+  try{
+    const result=await apiRequest({action:"aktivasiKaryawan",nomorId:nomorId,nik:nik,email:email,password:password});
+    if(!result.tiketAktivasi)throw new Error("Tiket verifikasi tidak diterima dari server. Hubungi Admin Payroll.");
+    const credential=await auth.signInWithEmailAndPassword(email,password);
+    signedInForVerification=true;
+    const continueUrl=PORTAL_LOGIN_URL+"?activationTicket="+encodeURIComponent(result.tiketAktivasi);
+    await credential.user.sendEmailVerification({url:continueUrl,handleCodeInApp:false});
+    await auth.signOut();
+    signedInForVerification=false;
+    document.getElementById("employeeEmail").value=email;
+    document.getElementById("employeePassword").value="";
+    document.getElementById("activationForm").reset();
+    showLogin("employee");
+    showMessage("Tautan verifikasi telah dikirim ke "+email+". Silakan buka email dan klik tautan tersebut. Setelah verifikasi berhasil, akun akan aktif otomatis dan Anda dapat login di halaman ini.","success");
+  }catch(error){
+    if(signedInForVerification){try{await auth.signOut();}catch(ignore){}}
+    showMessage("PENGIRIMAN TAUTAN VERIFIKASI GAGAL:\n"+error.message+" Jika pendaftaran sudah tercatat, Anda dapat mengulangi proses aktivasi dengan data yang sama.","error");
+  }finally{
+    button.disabled=false;button.textContent="AKTIVASI AKUN SEKARANG";
+  }
+});
+
+/************************************************************
+ * RESET PASSWORD KARYAWAN MELALUI EMAIL FIREBASE
+ ************************************************************/
+document.getElementById("forgotPasswordButton").addEventListener("click",async function(){
+  const email=document.getElementById("employeeEmail").value.trim().toLowerCase();
+  const button=this;
+  clearMessage();
+  if(!email){
+    showMessage("Masukkan email pribadi pada kolom Email Pribadi terlebih dahulu.","error");
+    document.getElementById("employeeEmail").focus();
+    return;
+  }
+  if(email.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
+    showMessage("Format email pribadi tidak valid.","error");
+    return;
+  }
+  button.disabled=true;
+  button.textContent="MENGIRIM TAUTAN...";
+  try{
+    const result=await apiRequest({action:"resetPasswordKaryawan",email:email});
+    showMessage(result.message||"Permintaan reset password berhasil diproses. Tautan untuk mengatur ulang password telah dikirim ke email Anda. Silakan periksa kotak masuk atau folder spam.","success");
+  }catch(error){
+    showMessage(error.message||"Permintaan reset password gagal. Silakan hubungi Admin.","error");
+  }finally{
+    button.disabled=false;
+    button.textContent="LUPA PASSWORD?";
+  }
+});
+
+/************************************************************
+ * NOTIFIKASI KARYAWAN - FIRESTORE MELALUI BACKEND
+ ************************************************************/
+function formatTanggalNotifikasi(nilai){
+  if(!nilai)return "";
+  const tanggal=new Date(nilai);
+  if(Number.isNaN(tanggal.getTime()))return "";
+  return tanggal.toLocaleString("id-ID",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
+}
+
+async function muatNotifikasiKaryawan(){
+  const list=document.getElementById("notificationList");
+  const count=document.getElementById("notificationCount");
+  if(!list||!count)return;
+  if(!employeeIdToken||Date.now()>=employeeTokenExpiresAt){
+    list.replaceChildren();
+    const empty=document.createElement("div");empty.className="notification-empty";empty.textContent="Sesi login tidak tersedia.";list.appendChild(empty);
+    count.classList.add("hidden");
+    return;
+  }
+  list.replaceChildren();
+  const loading=document.createElement("div");loading.className="notification-empty";loading.textContent="Memuat notifikasi...";list.appendChild(loading);
+  try{
+    const result=await apiRequest({action:"daftarNotifikasiKaryawan",idToken:employeeIdToken});
+    const daftar=Array.isArray(result.notifikasi)?result.notifikasi:[];
+    const unread=Number(result.jumlahBelumDibaca)||0;
+    count.textContent=unread>99?"99+":String(unread);
+    count.classList.toggle("hidden",unread===0);
+    list.replaceChildren();
+    if(!daftar.length){
+      const empty=document.createElement("div");empty.className="notification-empty";empty.textContent="Belum ada pemberitahuan untuk Anda.";list.appendChild(empty);return;
+    }
+    daftar.forEach(function(item){
+      const article=document.createElement("article");
+      article.className="notification-item"+(item.isRead?"":" unread");
+      const title=document.createElement("strong");title.textContent=item.title||"Pemberitahuan";
+      const message=document.createElement("p");message.textContent=item.message||"";
+      const date=document.createElement("p");date.className="notification-meta";date.textContent=formatTanggalNotifikasi(item.createdAt);
+      article.append(title,message,date);
+      if(!item.isRead){
+        const readButton=document.createElement("button");
+        readButton.type="button";readButton.className="notification-read";readButton.textContent="TANDAI SUDAH DIBACA";
+        readButton.addEventListener("click",async function(){
+          readButton.disabled=true;readButton.textContent="MENYIMPAN...";
+          try{
+            await apiRequest({action:"tandaiNotifikasiDibaca",idToken:employeeIdToken,notifikasiId:item.notifikasiId});
+            await muatNotifikasiKaryawan();
+          }catch(error){
+            readButton.disabled=false;readButton.textContent="COBA LAGI";
+            showMessage("Status notifikasi belum dapat diperbarui: "+error.message,"error");
+          }
+        });
+        article.appendChild(readButton);
+      }else{
+        const readLabel=document.createElement("p");readLabel.className="notification-meta";readLabel.textContent="Sudah dibaca";article.appendChild(readLabel);
+      }
+      list.appendChild(article);
+    });
+  }catch(error){
+    list.replaceChildren();
+    const failed=document.createElement("div");failed.className="notification-empty";failed.textContent="Notifikasi belum dapat dimuat. "+error.message;list.appendChild(failed);
+    count.classList.add("hidden");
+  }
+}
+
+document.getElementById("notificationBell").addEventListener("click",function(){
+  const panel=document.getElementById("notificationPanel");
+  const akanBuka=panel.classList.contains("hidden");
+  panel.classList.toggle("hidden",!akanBuka);
+  this.setAttribute("aria-expanded",akanBuka?"true":"false");
+});
+document.getElementById("refreshNotifications").addEventListener("click",muatNotifikasiKaryawan);
+
+/************************************************************
+ * LOGIN KARYAWAN - EMAIL PRIBADI
+ ************************************************************/
+document.getElementById("employeeForm").addEventListener("submit",async function(event){
+  event.preventDefault();
+
+  const email=document.getElementById("employeeEmail").value.trim().toLowerCase();
+  const password=document.getElementById("employeePassword").value;
+  const button=document.getElementById("employeeLoginButton");
+
+  button.disabled=true;
+  button.textContent="MEMERIKSA...";
+  clearMessage();
+
+  try{
+    const result=await apiRequest({
+      action:"loginKaryawan",
+      email:email,
+      password:password
+    });
+
+    employeeIdToken=result.idToken;
+    employeeTokenExpiresAt=Date.now()+Number(result.expiresIn||3600)*1000;
+
+    document.getElementById("loginTabs").classList.add("hidden");
+    document.getElementById("employeeForm").classList.add("hidden");
+    document.getElementById("activationForm").classList.add("hidden");
+    document.getElementById("adminForm").classList.add("hidden");
+    resetPosisiScrollKaryawan();
+    document.getElementById("employeeDashboard").classList.remove("hidden");
+    tampilkanMenuUtamaKaryawan();
+
+    document.getElementById("employeeName").textContent=result.karyawan.nama||"";
+    document.getElementById("employeeNameLegacy").textContent=result.karyawan.nama||"";
+
+    await muatDashboardKaryawan();
+    await muatDaftarSlip();
+    await muatNotifikasiKaryawan();
+
+  }catch(error){
+    employeeIdToken=null;
+    employeeTokenExpiresAt=0;
+    showMessage(error.message,"error");
+  }finally{
+    button.disabled=false;
+    button.textContent="LOGIN KARYAWAN";
+  }
+});
+
+/************************************************************
+ * DASHBOARD KARYAWAN: PROFIL, GAJI, REKENING, PENGUMUMAN
+ ************************************************************/
+function formatRupiah(nilai){
+  if(nilai===null||nilai===undefined||nilai===""||!Number.isFinite(Number(nilai)))return "Belum tersedia";
+  return new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(nilai));
+}
+
+function tambahFieldProfil(container,label,value){
+  const field=document.createElement("div");
+  field.className="profile-field";
+  const caption=document.createElement("span");
+  caption.textContent=label;
+  const content=document.createElement("strong");
+  content.textContent=value||"-";
+  field.append(caption,content);
+  container.appendChild(field);
+}
+
+function tampilkanInformasiBpjs(profil){
+  const box=document.getElementById("bpjsInformation");
+  box.replaceChildren();
+  const daftar=[
+    ["BPJS Kesehatan",profil.nomorBpjsKesehatan],
+    ["BPJS Ketenagakerjaan",profil.nomorBpjsKetenagakerjaan]
+  ];
+  daftar.forEach(function(item){
+    const field=document.createElement("div");
+    field.className="bpjs-field";
+    const content=document.createElement("div");
+    content.className="bpjs-field-content";
+    const label=document.createElement("span");
+    label.className="bpjs-field-label";
+    label.textContent=item[0];
+    const value=document.createElement("strong");
+    value.className="bpjs-field-value";
+    value.textContent=item[1]||"-";
+    content.append(label,value);
+    field.appendChild(content);
+    if(item[1]){
+      const copy=document.createElement("button");
+      copy.type="button";
+      copy.className="bpjs-copy-button";
+      copy.textContent="⧉";
+      copy.title="Salin "+item[0];
+      copy.setAttribute("aria-label","Salin "+item[0]);
+      copy.addEventListener("click",function(){salinNomorBpjs(item[1],copy);});
+      field.appendChild(copy);
+    }
+    box.appendChild(field);
+  });
+}
+
+async function salinNomorBpjs(nomor,tombol){
+  const teks=String(nomor||"").trim();
+  if(!teks)return;
+  const ikonAwal="⧉";
+  try{
+    if(navigator.clipboard&&window.isSecureContext){
+      await navigator.clipboard.writeText(teks);
+    }else{
+      const area=document.createElement("textarea");
+      area.value=teks;
+      area.setAttribute("readonly","");
+      area.style.position="fixed";
+      area.style.opacity="0";
+      document.body.appendChild(area);
+      area.select();
+      const berhasil=document.execCommand("copy");
+      area.remove();
+      if(!berhasil)throw new Error("Penyalinan tidak berhasil.");
+    }
+    tombol.textContent="✓";
+    tombol.classList.add("copied");
+    tombol.title="Berhasil disalin";
+    tombol.setAttribute("aria-label","Berhasil disalin");
+    setTimeout(function(){
+      tombol.textContent=ikonAwal;
+      tombol.classList.remove("copied");
+      tombol.title="Salin nomor BPJS";
+      tombol.setAttribute("aria-label","Salin nomor BPJS");
+    },1500);
+  }catch(error){
+    tombol.textContent="!";
+    tombol.title="Tidak dapat menyalin. Silakan salin nomor secara manual.";
+    tombol.setAttribute("aria-label","Gagal menyalin nomor BPJS");
+    setTimeout(function(){tombol.textContent=ikonAwal;},1800);
+  }
+}
+
+function tampilkanNomorHpProfil(nomorHp){
+  const field=document.createElement("div");
+  field.className="profile-field";
+  const caption=document.createElement("span");
+  caption.textContent="Nomor HP";
+  const line=document.createElement("div");
+  line.className="phone-edit-line";
+  const value=document.createElement("strong");
+  value.id="employeePhoneDisplay";
+  value.textContent=nomorHp||"-";
+  const edit=document.createElement("button");
+  edit.type="button";
+  edit.className="phone-edit-button";
+  edit.textContent="✎ Edit";
+  edit.title="Edit nomor HP";
+  edit.setAttribute("aria-label","Edit nomor HP");
+  edit.addEventListener("click",function(){
+    const form=document.getElementById("phoneUpdateForm");
+    document.getElementById("employeePhoneInput").value=value.textContent==="-"?"":value.textContent;
+    form.classList.remove("hidden");
+    document.getElementById("employeePhoneInput").focus();
+  });
+  line.append(value,edit);
+  field.append(caption,line);
+  document.getElementById("employeeProfile").appendChild(field);
+}
+
+async function muatDashboardKaryawan(){
+  if(!employeeIdToken||Date.now()>=employeeTokenExpiresAt)throw new Error("Sesi login telah berakhir. Silakan login kembali.");
+  const result=await apiRequest({action:"dashboardKaryawan",idToken:employeeIdToken});
+  const profil=result.profil||{};
+  const profilBox=document.getElementById("employeeProfile");
+  profilBox.replaceChildren();
+  [
+    ["Nama Karyawan",profil.nama],
+    ["Nomor ID",profil.nomorId],
+    ["NIK",profil.nik],
+    ["Jabatan",profil.jabatan],
+    ["Status Karyawan",profil.status],
+    ["Status Kontrak",profil.statusKontrak],
+    ["DOH / Tanggal Masuk",profil.doh],
+    ["Tanggal Berakhir Kontrak",profil.tanggalBerakhirKontrak],
+    ["Tempat Lahir",profil.tempatLahir],
+    ["Tanggal Lahir",profil.tanggalLahir],
+    ["Jenis Kelamin",profil.jenisKelamin]
+  ].forEach(function(item){tambahFieldProfil(profilBox,item[0],item[1]);});
+  tampilkanNomorHpProfil(profil.nomorHp);
+  [
+    ["Status Perkawinan",profil.statusPerkawinan],
+    ["Tanggungan",profil.tanggungan]
+  ].forEach(function(item){tambahFieldProfil(profilBox,item[0],item[1]);});
+  tampilkanInformasiBpjs(profil);
+  document.getElementById("employeePhoneInput").value=profil.nomorHp||"";
+  document.getElementById("phoneUpdateForm").classList.add("hidden");
+  document.getElementById("phoneUpdateInfo").textContent="Nomor HP dapat diperbarui melalui ikon edit.";
+
+  const gaji=result.gajiBersihTerakhir;
+  document.getElementById("latestNetPay").textContent=gaji?formatRupiah(gaji.gajiBersih):"Belum tersedia";
+  document.getElementById("latestNetPayPeriod").textContent=gaji?"Bulan gaji: "+(gaji.bulanGaji||"-")+" | Periode: "+(gaji.periodeKerja||"-"):"Nominal gaji bersih belum tersedia.";
+
+  const rekening=result.rekening||{};
+  const bankBox=document.getElementById("bankInformation");
+  bankBox.replaceChildren();
+  if(!rekening.namaBank&&!rekening.nomorRekening&&!rekening.namaPemilik){
+    const p=document.createElement("p");p.textContent="Informasi rekening belum tersedia.";bankBox.appendChild(p);
+  }else{
+    [["Nama bank",rekening.namaBank],["Nomor rekening",rekening.nomorRekening],["Nama pemilik",rekening.namaPemilik],["Status verifikasi",rekening.statusVerifikasi],["Tanggal update",rekening.tanggalUpdate]].forEach(function(item){
+      const p=document.createElement("p");
+      const strong=document.createElement("strong");strong.textContent=item[0]+": ";
+      p.append(strong,document.createTextNode(item[1]||"-"));bankBox.appendChild(p);
+    });
+  }
+
+  tampilkanGrafikPenghasilan(Array.isArray(result.riwayatSlip)?result.riwayatSlip:[]);
+  tampilkanPengumuman(Array.isArray(result.pengumuman)?result.pengumuman:[]);
+}
+
+function tampilkanGrafikPenghasilan(riwayat){
+  const box=document.getElementById("incomeChart");box.replaceChildren();
+  const data=riwayat.filter(function(x){return x.gajiBersih!==null&&x.gajiBersih!==undefined&&Number.isFinite(Number(x.gajiBersih));}).slice(0,6).reverse();
+  if(!data.length){const p=document.createElement("p");p.textContent="Belum ada data penghasilan bersih untuk ditampilkan.";box.appendChild(p);return;}
+  const maksimum=Math.max.apply(null,data.map(function(x){return Number(x.gajiBersih);}));
+  data.forEach(function(item){
+    const row=document.createElement("div");row.className="chart-row";
+    const label=document.createElement("span");label.textContent=item.bulanGaji||"-";
+    const track=document.createElement("div");track.className="chart-track";
+    const fill=document.createElement("div");fill.className="chart-fill";fill.style.width=(maksimum>0?Math.max(2,Number(item.gajiBersih)/maksimum*100):2)+"%";track.appendChild(fill);
+    const amount=document.createElement("span");amount.className="chart-amount";amount.textContent=formatRupiah(item.gajiBersih);
+    row.append(label,track,amount);box.appendChild(row);
+  });
+}
+
+function tampilkanPengumuman(daftar){
+  const box=document.getElementById("employeeAnnouncements");box.replaceChildren();
+  if(!daftar.length){const p=document.createElement("p");p.textContent="Belum ada pengumuman perusahaan.";box.appendChild(p);return;}
+  daftar.forEach(function(item){
+    const article=document.createElement("div");article.className="announcement-item";
+    const title=document.createElement("strong");title.textContent=item.judul||"Pengumuman";
+    const date=document.createElement("p");date.textContent="Tanggal: "+(item.tanggal||"-");
+    const body=document.createElement("p");body.textContent=item.isi||"";
+    article.append(title,date,body);box.appendChild(article);
+  });
+}
+
+document.getElementById("phoneUpdateForm").addEventListener("submit",async function(event){
+  event.preventDefault();
+  const input=document.getElementById("employeePhoneInput");
+  const button=document.getElementById("savePhoneButton");
+  const nomorHp=input.value.trim();
+  if(!/^[0-9+()\-\s]{8,20}$/.test(nomorHp)){showMessage("Nomor HP tidak valid. Masukkan 8-20 karakter angka atau tanda +.","error");return;}
+  button.disabled=true;button.textContent="MENYIMPAN...";
+  try{
+    const result=await apiRequest({action:"ubahNomorHpKaryawan",idToken:employeeIdToken,nomorHp:nomorHp});
+    document.getElementById("employeePhoneDisplay").textContent=nomorHp;
+    document.getElementById("phoneUpdateForm").classList.add("hidden");
+    document.getElementById("phoneUpdateInfo").textContent="Nomor HP berhasil diperbarui.";
+    showMessage(result.message||"Nomor HP berhasil diperbarui.","success");
+  }catch(error){showMessage(error.message,"error");}
+  finally{button.disabled=false;button.textContent="SIMPAN";}
+});
+document.getElementById("cancelPhoneEdit").addEventListener("click",function(){
+  document.getElementById("phoneUpdateForm").classList.add("hidden");
+  const display=document.getElementById("employeePhoneDisplay");
+  document.getElementById("employeePhoneInput").value=display&&display.textContent!=="-"?display.textContent:"";
+});
+
+async function muatDaftarSlip(){
+  const slipList=document.getElementById("slipList");
+  slipList.replaceChildren();
+
+  const loading=document.createElement("div");
+  loading.className="empty-slip";
+  loading.textContent="Memuat daftar slip gaji...";
+  slipList.appendChild(loading);
+
+  try{
+    if(!employeeIdToken||Date.now()>=employeeTokenExpiresAt){
+      throw new Error("Sesi login telah berakhir. Silakan login kembali.");
+    }
+
+    const result=await apiRequest({
+      action:"daftarSlip",
+      idToken:employeeIdToken
+    });
+
+    const daftarSlip=Array.isArray(result.slip)?result.slip:[];
+    tampilkanSambutanKaryawan(
+      result.karyawan&&result.karyawan.nama
+        ?result.karyawan.nama
+        :document.getElementById("employeeName").textContent,
+      daftarSlip
+    );
+
+    slipList.replaceChildren();
+
+    if(daftarSlip.length===0){
+      const empty=document.createElement("div");
+      empty.className="empty-slip";
+      empty.textContent="Belum ada slip gaji yang tersedia.";
+      slipList.appendChild(empty);
+      return;
+    }
+
+    daftarSlip.forEach(function(slip){
+      const item=document.createElement("div");
+      item.className="slip-item";
+
+      const title=document.createElement("strong");
+      title.textContent=slip.bulanGaji||"Slip Gaji";
+
+      const detail=document.createElement("p");
+      detail.textContent="Periode kerja: "+(slip.periodeKerja||"-")+" | Dibayar: "+(slip.tanggalDibayar||"-");
+
+      const button=document.createElement("button");
+      button.className="download-btn";
+      button.type="button";
+      button.textContent="UNDUH SLIP GAJI";
+      button.addEventListener("click",function(){
+        unduhSlip(slip,button);
+      });
+
+      item.appendChild(title);
+      item.appendChild(detail);
+      item.appendChild(button);
+      slipList.appendChild(item);
+    });
+
+  }catch(error){
+    tampilkanSambutanKaryawan(document.getElementById("employeeName").textContent,[]);
+    slipList.replaceChildren();
+
+    const errorBox=document.createElement("div");
+    errorBox.className="empty-slip";
+    errorBox.textContent=error.message;
+    slipList.appendChild(errorBox);
+  }
+}
+
+async function unduhSlip(slip,button){
+  if(!employeeIdToken||Date.now()>=employeeTokenExpiresAt){
+    showMessage("Sesi login telah berakhir. Silakan login kembali.","error");
+    return;
+  }
+
+  button.disabled=true;
+  button.textContent="MENGAMBIL PDF...";
+
+  try{
+    const result=await apiRequest({
+      action:"unduhSlip",
+      idToken:employeeIdToken,
+      periodeKerja:slip.periodeKerja,
+      bulanGaji:slip.bulanGaji
+    });
+
+    if(!result.base64)throw new Error("Data PDF tidak ditemukan.");
+
+    const binary=atob(result.base64);
+    const bytes=new Uint8Array(binary.length);
+
+    for(let i=0;i<binary.length;i++){
+      bytes[i]=binary.charCodeAt(i);
+    }
+
+    const blob=new Blob([bytes],{type:"application/pdf"});
+    const objectUrl=URL.createObjectURL(blob);
+
+    const link=document.createElement("a");
+    link.href=objectUrl;
+    link.download=result.filename||"Slip-Gaji.pdf";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(function(){
+      URL.revokeObjectURL(objectUrl);
+    },60000);
+
+    showMessage("PDF berhasil diunduh.","success");
+
+  }catch(error){
+    showMessage(error.message,"error");
+  }finally{
+    button.disabled=false;
+    button.textContent="UNDUH SLIP GAJI";
+  }
+}
+
+function logoutKaryawan(){
+  resetPosisiScrollKaryawan();
+  employeeIdToken=null;
+  employeeTokenExpiresAt=0;
+
+  document.getElementById("employeeDashboard").classList.add("hidden");
+  document.getElementById("loginTabs").classList.remove("hidden");
+  document.getElementById("employeeForm").classList.remove("hidden");
+  document.getElementById("employeeEmail").value="";
+  document.getElementById("employeePassword").value="";
+  document.getElementById("slipList").replaceChildren();
+  document.getElementById("employeeWelcome").replaceChildren();
+  document.getElementById("employeeProfile").replaceChildren();
+  document.getElementById("bankInformation").replaceChildren();
+  document.getElementById("bpjsInformation").replaceChildren();
+  document.getElementById("incomeChart").replaceChildren();
+  document.getElementById("employeeAnnouncements").replaceChildren();
+  document.getElementById("notificationPanel").classList.add("hidden");
+  document.getElementById("notificationBell").setAttribute("aria-expanded","false");
+  document.getElementById("notificationList").replaceChildren();
+  document.getElementById("notificationCount").textContent="0";
+  document.getElementById("notificationCount").classList.add("hidden");
+  document.getElementById("latestNetPay").textContent="Belum tersedia";
+  document.getElementById("latestNetPayPeriod").textContent="Belum ada nominal gaji bersih.";
+
+  showLogin("employee");
+  showMessage("Anda telah keluar dari portal.","success");
+}
+
+/************************************************************
+ * LOGIN ADMIN
+ ************************************************************/
+document.getElementById("adminForm").addEventListener("submit",async function(event){
+  event.preventDefault();
+
+  const email=document.getElementById("adminEmail").value.trim();
+  const password=document.getElementById("adminPassword").value;
+  const button=document.getElementById("adminLoginButton");
+
+  button.disabled=true;
+  button.textContent="MEMERIKSA...";
+  clearMessage();
+
+  try{
+    const credential=await auth.signInWithEmailAndPassword(email,password);
+    adminIdToken=await credential.user.getIdToken(true);
+
+    const result=await apiRequest({
+      action:"verifikasiAdmin",
+      idToken:adminIdToken
+    });
+
+    document.getElementById("loginTabs").classList.add("hidden");
+    document.getElementById("employeeForm").classList.add("hidden");
+    document.getElementById("activationForm").classList.add("hidden");
+    document.getElementById("adminForm").classList.add("hidden");
+    resetPosisiScrollAdmin();
+    document.getElementById("adminDashboard").classList.remove("hidden");
+    bukaHalamanAdmin("dashboard");
+    document.getElementById("adminIdentity").textContent=result.email||email;
+
+    clearMessage();
+
+    await muatDashboardAdmin();
+    await muatDaftarKaryawan();
+    document.getElementById("syncPeriodSelect").innerHTML='<option value="">Pilih kategori perusahaan terlebih dahulu</option>';
+    document.getElementById("syncPeriodInfo").textContent="Pilih TENANT atau MANAJEMEN RPM untuk memuat daftar bulan gaji.";
+    await muatDaftarPengumumanAdmin();
+    await muatDaftarPeriodeEmailSlipAdmin();
+
+  }catch(error){
+    adminIdToken=null;
+    await auth.signOut().catch(function(){});
+    showMessage(error.message||"Login atau verifikasi Admin gagal.","error");
+  }finally{
+    button.disabled=false;
+    button.textContent="LOGIN ADMIN";
+  }
+});
+
+async function muatDashboardAdmin(){
+  try{
+    const token=await ambilTokenAdmin();
+    const result=await apiRequest({
+      action:"dashboardAdmin",
+      idToken:token
+    });
+
+    const s=result.statistik;
+    document.getElementById("statTotal").textContent=s.totalKaryawan??0;
+    document.getElementById("statAktif").textContent=s.karyawanAktif??0;
+    document.getElementById("statTidakAktif").textContent=s.karyawanTidakAktif??0;
+    document.getElementById("statAkunAktif").textContent=s.akunAktif??0;
+    document.getElementById("statBelumAktivasi").textContent=s.belumAktivasi??0;
+    document.getElementById("statSlip").textContent=s.totalSlip??0;
+
+  }catch(error){
+    showMessage("Gagal memuat statistik: "+error.message,"error");
+  }
+}
+
+async function muatDaftarPeriodeSinkronisasi(){
+  const select=document.getElementById("syncPeriodSelect");
+  const info=document.getElementById("syncPeriodInfo");
+  const refreshButton=document.getElementById("refreshPeriodButton");
+  const syncButton=document.getElementById("syncPeriodButton");
+  const resultBox=document.getElementById("syncResult");
+  const jenisFolder=document.getElementById("syncJenisSelect").value;
+
+  if(!jenisFolder){
+    select.replaceChildren();
+    const option=document.createElement("option");
+    option.value="";
+    option.textContent="Pilih kategori perusahaan terlebih dahulu";
+    select.appendChild(option);
+    info.textContent="Pilih TENANT atau MANAJEMEN RPM untuk memuat daftar bulan gaji.";
+    syncButton.disabled=true;
+    return;
+  }
+
+  refreshButton.disabled=true;
+  syncButton.disabled=true;
+  select.replaceChildren();
+
+  const loadingOption=document.createElement("option");
+  loadingOption.value="";
+  loadingOption.textContent="Memuat daftar bulan gaji...";
+  select.appendChild(loadingOption);
+
+  info.textContent="Mengambil daftar periode dari Google Drive...";
+  resultBox.className="sync-result";
+  resultBox.textContent="";
+
+  try{
+    const token=await ambilTokenAdmin();
+    const result=await apiRequest({
+      action:"daftarPeriodeSinkronisasiAdmin",
+      idToken:token,
+      jenisFolder:jenisFolder
+    });
+
+    select.replaceChildren();
+
+    const periode=Array.isArray(result.periode)?result.periode:[];
+
+    if(periode.length===0){
+      const option=document.createElement("option");
+      option.value="";
+      option.textContent="Tidak ada periode tersedia";
+      select.appendChild(option);
+      info.textContent="Tidak ditemukan folder periode yang dikenali di Google Drive.";
+      return;
+    }
+
+    const defaultOption=document.createElement("option");
+    defaultOption.value="";
+    defaultOption.textContent="-- PILIH BULAN GAJI --";
+    select.appendChild(defaultOption);
+
+    periode.forEach(function(bulan){
+      const option=document.createElement("option");
+      option.value=bulan;
+      option.textContent=bulan;
+      select.appendChild(option);
+    });
+
+    info.textContent="Ditemukan "+periode.length+" pilihan bulan gaji dari folder Google Drive.";
+
+  }catch(error){
+    select.replaceChildren();
+
+    const option=document.createElement("option");
+    option.value="";
+    option.textContent="Gagal memuat periode";
+    select.appendChild(option);
+
+    info.textContent="Gagal mengambil daftar periode.";
+    resultBox.textContent=error.message;
+    resultBox.className="sync-result error";
+
+  }finally{
+    refreshButton.disabled=false;
+    syncButton.disabled=false;
+  }
+}
+
+async function jalankanSinkronisasiPeriode(){
+  const select=document.getElementById("syncPeriodSelect");
+  const syncButton=document.getElementById("syncPeriodButton");
+  const refreshButton=document.getElementById("refreshPeriodButton");
+  const resultBox=document.getElementById("syncResult");
+  const bulanGaji=select.value;
+  const jenisFolder=document.getElementById("syncJenisSelect").value;
+
+  if(!jenisFolder){
+    resultBox.textContent="Pilih kategori TENANT atau MANAJEMEN RPM terlebih dahulu.";
+    resultBox.className="sync-result error";
+    return;
+  }
+
+  if(!bulanGaji){
+    resultBox.textContent="Pilih bulan gaji terlebih dahulu.";
+    resultBox.className="sync-result error";
+    return;
+  }
+
+  const konfirmasi=confirm(
+    "KONFIRMASI SINKRONISASI\n\n"+
+    "Kategori: "+(jenisFolder==="TENANT"?"TENANT":"MANAJEMEN RPM")+"\n"+
+    "Bulan gaji: "+bulanGaji+"\n\n"+
+    "Sistem hanya akan memproses folder kategori dan bulan gaji yang dipilih.\n\n"+
+    "Data slip kategori atau periode lain tidak akan dihapus.\n\n"+
+    "Apakah Anda yakin ingin melanjutkan?"
+  );
+
+  if(!konfirmasi)return;
+
+  syncButton.disabled=true;
+  refreshButton.disabled=true;
+  syncButton.textContent="SEDANG SINKRONISASI...";
+  resultBox.textContent="Sinkronisasi sedang berjalan.\nMohon tunggu dan jangan menutup halaman.";
+  resultBox.className="sync-result info";
+
+  try{
+    const token=await ambilTokenAdmin();
+
+    const result=await apiRequest({
+      action:"sinkronisasiPeriodeAdmin",
+      idToken:token,
+      bulanGaji:bulanGaji,
+      jenisFolder:jenisFolder
+    });
+
+    resultBox.textContent=
+      "SINKRONISASI SELESAI\n\n"+
+      "Kategori: "+(jenisFolder==="TENANT"?"TENANT":"MANAJEMEN RPM")+"\n"+
+      "Bulan gaji: "+(result.periode||bulanGaji)+"\n"+
+      "Folder ditemukan: "+(result.folderDitemukan??0)+"\n"+
+      "Slip berhasil diproses: "+(result.berhasil??0)+"\n"+
+      "Gagal / tidak cocok: "+(result.gagal??0)+"\n"+
+      "Data ambigu: "+(result.ambigu??0)+"\n"+
+      "Notifikasi baru dibuat: "+(result.notifikasiDibuat??0)+"\n"+
+      "Notifikasi gagal dibuat: "+(result.notifikasiGagal??0)+"\n\n"+
+      "Periksa kembali Database Slip untuk memastikan hasilnya.";
+
+    resultBox.className="sync-result success";
+    await muatDashboardAdmin();
+
+  }catch(error){
+    resultBox.textContent="SINKRONISASI GAGAL\n\n"+error.message;
+    resultBox.className="sync-result error";
+
+  }finally{
+    syncButton.disabled=false;
+    refreshButton.disabled=false;
+    syncButton.textContent="SINKRONKAN BULAN TERPILIH";
+  }
+}
+
+/************************************************************
+ * PEMBERITAHUAN SLIP GAJI VIA EMAIL (MANUAL)
+ ************************************************************/
+let emailSlipPreviewReady=false;
+let emailSlipPreviewPeriod='';
+
+function resetPratinjauEmailSlip(){
+  emailSlipPreviewReady=false;
+  emailSlipPreviewPeriod='';
+  document.getElementById('sendEmailSlipButton').disabled=true;
+  const box=document.getElementById('emailSlipNoticeResult');
+  box.className='sync-result';
+  box.textContent='';
+}
+
+async function muatDaftarPeriodeEmailSlipAdmin(){
+  const select=document.getElementById('emailSlipPeriodSelect');
+  const refresh=document.getElementById('refreshEmailSlipPeriodButton');
+  const preview=document.getElementById('previewEmailSlipButton');
+  resetPratinjauEmailSlip();
+  refresh.disabled=true;
+  preview.disabled=true;
+  select.replaceChildren();
+  const loading=document.createElement('option');
+  loading.value='';
+  loading.textContent='Memuat periode dari Database Slip...';
+  select.appendChild(loading);
+  try{
+    const token=await ambilTokenAdmin();
+    const result=await apiRequest({action:'daftarPeriodeEmailSlipAdmin',idToken:token});
+    select.replaceChildren();
+    const periods=Array.isArray(result.periode)?result.periode:[];
+    const first=document.createElement('option');
+    first.value='';
+    first.textContent=periods.length?'-- PILIH PERIODE GAJI --':'Belum ada slip di Database Slip';
+    select.appendChild(first);
+    periods.forEach(function(period){
+      const option=document.createElement('option');
+      option.value=period;
+      option.textContent=period;
+      select.appendChild(option);
+    });
+  }catch(error){
+    select.replaceChildren();
+    const option=document.createElement('option');
+    option.value='';
+    option.textContent='Gagal memuat periode';
+    select.appendChild(option);
+    const box=document.getElementById('emailSlipNoticeResult');
+    box.textContent='Gagal memuat daftar periode: '+error.message;
+    box.className='sync-result error';
+  }finally{
+    refresh.disabled=false;
+    preview.disabled=false;
+  }
+}
+
+async function pratinjauEmailSlipMassal(){
+  const period=document.getElementById('emailSlipPeriodSelect').value;
+  const button=document.getElementById('previewEmailSlipButton');
+  const send=document.getElementById('sendEmailSlipButton');
+  const box=document.getElementById('emailSlipNoticeResult');
+  resetPratinjauEmailSlip();
+  if(!period){
+    box.textContent='Pilih periode gaji terlebih dahulu.';
+    box.className='sync-result error';
+    return;
+  }
+  button.disabled=true;
+  button.textContent='MEMERIKSA...';
+  box.textContent='Memeriksa data slip, status akun, email, dan riwayat pengiriman...';
+  box.className='sync-result info';
+  try{
+    const token=await ambilTokenAdmin();
+    const result=await apiRequest({action:'pratinjauEmailSlipAdmin',idToken:token,bulanGaji:period});
+    emailSlipPreviewPeriod=period;
+    emailSlipPreviewReady=true;
+    box.replaceChildren();
+    box.className='sync-result success';
+
+    const card=document.createElement('div');
+    card.className='email-preview-card';
+    const heading=document.createElement('div');
+    heading.className='email-preview-heading';
+    heading.textContent='RINGKASAN PENERIMA EMAIL';
+    card.appendChild(heading);
+
+    const periodLabel=document.createElement('div');
+    periodLabel.className='email-preview-period';
+    periodLabel.textContent='Periode gaji: '+(result.bulanGaji||period);
+    card.appendChild(periodLabel);
+
+    const grid=document.createElement('div');
+    grid.className='email-preview-grid';
+    const items=[
+      {label:'Jumlah baris slip',value:result.jumlahSlipPeriode||0},
+      {label:'Memenuhi syarat',value:result.jumlahPenerimaMemenuhiSyarat||0,kind:'primary'},
+      {label:'Sudah pernah dikirimi',value:result.jumlahSudahTerkirim||0},
+      {label:'Belum dikirimi',value:result.jumlahBelumTerkirim||0,kind:'primary'},
+      {label:'Tidak memenuhi syarat',value:result.jumlahTidakMemenuhiSyarat||0,kind:'warning'}
+    ];
+    items.forEach(function(item){
+      const tile=document.createElement('div');
+      tile.className='email-preview-item'+(item.kind?' '+item.kind:'');
+      const label=document.createElement('span');
+      label.className='email-preview-label';
+      label.textContent=item.label;
+      const value=document.createElement('strong');
+      value.className='email-preview-value';
+      value.textContent=String(item.value);
+      tile.append(label,value);
+      grid.appendChild(tile);
+    });
+    card.appendChild(grid);
+
+    const note=document.createElement('div');
+    note.className='email-preview-note';
+    note.textContent=result.jumlahBelumTerkirim>0
+      ?'Periksa kembali jumlah penerima. Email akan dikirim kepada '+(result.jumlahBelumTerkirim||0)+' karyawan yang belum pernah menerima pemberitahuan untuk periode ini.'
+      :'Tidak ada penerima baru untuk periode ini. Tidak ada email yang perlu dikirim.';
+    card.appendChild(note);
+    box.appendChild(card);
+    send.disabled=!(result.jumlahBelumTerkirim>0);
+  }catch(error){
+    box.textContent='Gagal memeriksa penerima: '+error.message;
+    box.className='sync-result error';
+    send.disabled=true;
+  }finally{
+    button.disabled=false;
+    button.textContent='PERIKSA PENERIMA';
+  }
+}
+
+async function kirimEmailSlipMassal(){
+  const period=document.getElementById('emailSlipPeriodSelect').value;
+  const button=document.getElementById('sendEmailSlipButton');
+  const preview=document.getElementById('previewEmailSlipButton');
+  const box=document.getElementById('emailSlipNoticeResult');
+  if(!emailSlipPreviewReady||!period||period!==emailSlipPreviewPeriod){
+    resetPratinjauEmailSlip();
+    box.textContent='Silakan periksa penerima kembali sebelum mengirim email.';
+    box.className='sync-result error';
+    return;
+  }
+  const konfirmasi=confirm(
+    'KONFIRMASI KIRIM EMAIL MASSAL\\n\\n'+
+    'Periode gaji: '+period+'\\n\\n'+
+    'Email akan dikirim satu per satu kepada karyawan yang memiliki slip dan memenuhi syarat. PDF tidak dilampirkan. Penerima yang sudah berhasil dikirimi untuk periode ini akan dilewati.\\n\\n'+
+    'Apakah Anda yakin ingin mengirim pemberitahuan sekarang?'
+  );
+  if(!konfirmasi)return;
+  button.disabled=true;
+  preview.disabled=true;
+  button.textContent='SEDANG MENGIRIM...';
+  box.textContent='Pengiriman sedang berlangsung. Mohon jangan menutup halaman.';
+  box.className='sync-result info';
+  try{
+    const token=await ambilTokenAdmin();
+    const result=await apiRequest({action:'kirimEmailSlipMassalAdmin',idToken:token,bulanGaji:period});
+    box.textContent=
+      'PROSES PENGIRIMAN SELESAI\\n\\n'+
+      'Periode gaji: '+(result.periode||period)+'\\n'+
+      'Berhasil dikirim: '+(result.berhasil||0)+'\\n'+
+      'Gagal dikirim: '+(result.gagal||0)+'\\n'+
+      'Sebelumnya sudah terkirim: '+(result.sudahTerkirim||0)+'\\n\\n'+
+      'Hasil pengiriman dicatat pada sheet Log Email Slip.';
+    box.className=result.gagal>0?'sync-result error':'sync-result success';
+    emailSlipPreviewReady=false;
+    emailSlipPreviewPeriod='';
+    button.disabled=true;
+  }catch(error){
+    box.textContent='PENGIRIMAN TIDAK DILAKUKAN / GAGAL\\n\\n'+error.message;
+    box.className='sync-result error';
+    emailSlipPreviewReady=false;
+    emailSlipPreviewPeriod='';
+    button.disabled=true;
+  }finally{
+    button.disabled=true;
+    preview.disabled=false;
+    button.textContent='KIRIM EMAIL PEMBERITAHUAN';
+  }
+}
+
+document.getElementById('emailSlipPeriodSelect').addEventListener('change',resetPratinjauEmailSlip);
+
+/************************************************************
+ * DATA KARYAWAN + FILTER STATUS AKUN
+ ************************************************************/
+function sinkronkanScrollTabelKaryawan(){
+  const bar=document.getElementById("employeeHorizontalScroll");
+  const isi=document.getElementById("employeeHorizontalScrollInner");
+  const wrapper=document.getElementById("employeeTableWrapper");
+  const table=document.getElementById("employeeDataTable");
+  if(!bar||!isi||!wrapper||!table)return;
+  isi.style.width=table.scrollWidth+"px";
+  bar.scrollLeft=wrapper.scrollLeft;
+  if(!bar.dataset.syncReady){
+    bar.addEventListener("scroll",function(){wrapper.scrollLeft=bar.scrollLeft;});
+    wrapper.addEventListener("scroll",function(){bar.scrollLeft=wrapper.scrollLeft;});
+    bar.dataset.syncReady="1";
+  }
+}
+
+async function muatDaftarKaryawan(){
+  const tbody=document.getElementById("employeeTableBody");
+  const info=document.getElementById("employeeTableMessage");
+
+  tbody.replaceChildren();
+  info.textContent="Memuat data karyawan...";
+
+  try{
+    const token=await ambilTokenAdmin();
+    const pencarian=document.getElementById("searchEmployee").value.trim();
+    const filter=document.getElementById("filterStatusAkun").value;
+    const filterPerusahaan=document.getElementById("filterPerusahaanKaryawan").value;
+
+    const result=await apiRequest({
+      action:"daftarKaryawanAdmin",
+      idToken:token,
+      pencarian:pencarian
+    });
+
+    let daftar=result.karyawan||[];
+
+    if(filterPerusahaan!=="SEMUA"){
+      daftar=daftar.filter(function(k){
+        const nomorId=String(k.nomorId||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+        if(filterPerusahaan==="RPM")return nomorId.startsWith("RPM");
+        if(filterPerusahaan==="HUAFEI")return nomorId.startsWith("HFNCRPM");
+        if(filterPerusahaan==="HUAXIANG")return nomorId.startsWith("HXRIRPM");
+        if(filterPerusahaan==="HUANENG")return nomorId.startsWith("HNNMRPM");
+        return true;
+      });
+    }
+
+    if(filter==="AKTIF"){
+      daftar=daftar.filter(function(k){
+        return String(k.statusAkun||"").trim().toUpperCase()==="AKTIF";
+      });
+    }else if(filter==="BELUM"){
+      daftar=daftar.filter(function(k){
+        return String(k.statusAkun||"").trim().toUpperCase()==="BELUM AKTIVASI";
+      });
+    }
+
+    info.textContent="Menampilkan "+daftar.length+" data karyawan.";
+
+    if(daftar.length===0){
+      const row=document.createElement("tr");
+      const cell=document.createElement("td");
+      cell.colSpan=9;
+      cell.textContent="Data karyawan tidak ditemukan untuk filter yang dipilih.";
+      cell.style.textAlign="center";
+      row.appendChild(cell);
+      tbody.appendChild(row);
+      sinkronkanScrollTabelKaryawan();
+      return;
+    }
+
+    daftar.forEach(function(k,index){
+      const row=document.createElement("tr");
+
+      [index+1,k.nomorId,k.nik,k.nama,k.jabatan].forEach(function(value){
+        const cell=document.createElement("td");
+        cell.textContent=value||"-";
+        row.appendChild(cell);
+      });
+
+      const statusCell=document.createElement("td");
+      const statusBadge=document.createElement("span");
+      statusBadge.className="status "+
+        (String(k.status).toUpperCase()==="AKTIF"?"status-active":"status-inactive");
+      statusBadge.textContent=k.status||"-";
+      statusCell.appendChild(statusBadge);
+      row.appendChild(statusCell);
+
+      const emailCell=document.createElement("td");
+      emailCell.textContent=k.email||"-";
+      row.appendChild(emailCell);
+
+      const akunCell=document.createElement("td");
+      const akunBadge=document.createElement("span");
+      akunBadge.className="status "+
+        (String(k.statusAkun).toUpperCase()==="AKTIF"?"status-active":"status-pending");
+      akunBadge.textContent=k.statusAkun||"-";
+      akunCell.appendChild(akunBadge);
+      row.appendChild(akunCell);
+
+      const actionCell=document.createElement("td");
+
+      const editButton=document.createElement("button");
+      editButton.className="btn btn-small";
+      editButton.textContent="EDIT";
+      editButton.type="button";
+      editButton.addEventListener("click",function(){
+        mulaiEditKaryawan(k);
+      });
+      actionCell.appendChild(editButton);
+
+      const statusButton=document.createElement("button");
+      statusButton.className="btn btn-small "+
+        (String(k.status).toUpperCase()==="AKTIF"?"btn-red":"btn-green");
+      statusButton.textContent=
+        String(k.status).toUpperCase()==="AKTIF"?"NONAKTIFKAN":"AKTIFKAN";
+      statusButton.type="button";
+      statusButton.addEventListener("click",function(){
+        ubahStatusKaryawan(k);
+      });
+      actionCell.appendChild(statusButton);
+
+      if(
+        String(k.status).trim().toUpperCase()==="AKTIF"&&
+        String(k.statusAkun).trim().toUpperCase()==="AKTIF"&&
+        String(k.email||"").trim()!==""
+      ){
+        const resetButton=document.createElement("button");
+        resetButton.className="btn btn-small btn-red";
+        resetButton.textContent="RESET AKUN";
+        resetButton.type="button";
+        resetButton.addEventListener("click",function(){
+          resetAkunKaryawan(k,resetButton);
+        });
+        actionCell.appendChild(resetButton);
+      }
+
+      row.appendChild(actionCell);
+      tbody.appendChild(row);
+    });
+    sinkronkanScrollTabelKaryawan();
+
+  }catch(error){
+    info.textContent="Gagal mengambil data: "+error.message;
+    showMessage(error.message,"error");
+  }
+}
+
+async function resetAkunKaryawan(karyawan,button){
+  const konfirmasi=confirm(
+    "PERINGATAN RESET AKUN\n\n"+
+    "Nama: "+karyawan.nama+"\n"+
+    "Nomor ID: "+karyawan.nomorId+"\n"+
+    "Email: "+(karyawan.email||"-")+"\n\n"+
+    "Reset akan menghapus email dari database dan mengembalikan status akun menjadi Belum Aktivasi.\n\n"+
+    "Setelah proses ini, Anda WAJIB menghapus akun Firebase karyawan secara manual melalui Authentication > Users.\n\n"+
+    "Data karyawan dan slip gaji tidak akan dihapus.\n\n"+
+    "Apakah Anda yakin ingin melanjutkan?"
+  );
+
+  if(!konfirmasi)return;
+
+  button.disabled=true;
+  button.textContent="MEMPROSES...";
+
+  try{
+    const token=await ambilTokenAdmin();
+
+    const result=await apiRequest({
+      action:"resetAkunKaryawanAdmin",
+      idToken:token,
+      nomorId:karyawan.nomorId
+    });
+
+    showMessage(
+      "RESET DATA AKUN BERHASIL.\n\n"+
+      "Karyawan: "+karyawan.nama+"\n"+
+      "Nomor ID: "+karyawan.nomorId+"\n\n"+
+      "EMAIL FIREBASE YANG HARUS DIHAPUS:\n"+
+      (result.firebaseEmail||karyawan.email||"-")+
+      "\n\nLANGKAH SELANJUTNYA:\n"+
+      "1. Buka Firebase Console.\n"+
+      "2. Pilih Authentication.\n"+
+      "3. Buka Users.\n"+
+      "4. Cari email Firebase di atas.\n"+
+      "5. Hapus akun tersebut.\n\n"+
+      "JANGAN izinkan karyawan melakukan aktivasi ulang sebelum akun Firebase lama dihapus.",
+      "success"
+    );
+
+    await muatDashboardAdmin();
+    await muatDaftarKaryawan();
+
+  }catch(error){
+    showMessage("RESET AKUN GAGAL:\n"+error.message,"error");
+    button.disabled=false;
+    button.textContent="RESET AKUN";
+  }
+}
+
+document.getElementById("searchEmployee").addEventListener("keydown",function(event){
+  if(event.key==="Enter"){
+    event.preventDefault();
+    muatDaftarKaryawan();
+  }
+});
+
+document.getElementById("filterStatusAkun").addEventListener("change",function(){
+  muatDaftarKaryawan();
+});
+
+document.getElementById("filterPerusahaanKaryawan").addEventListener("change",function(){
+  muatDaftarKaryawan();
+});
+
+function resetPencarian(){
+  document.getElementById("searchEmployee").value="";
+  document.getElementById("filterStatusAkun").value="SEMUA";
+  document.getElementById("filterPerusahaanKaryawan").value="SEMUA";
+  muatDaftarKaryawan();
+}
+
+/************************************************************
+ * TAMBAH DAN EDIT KARYAWAN
+ ************************************************************/
+document.getElementById("employeeAdminForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const button = document.getElementById("saveEmployeeButton");
+  const sedangEdit = modeEditKaryawan;
+  const ambilNilai = id => {
+    const el = document.getElementById(id);
+    return el ? el.value.trim() : "";
+  };
+
+  const karyawan = {
+    nomorId: ambilNilai("formNomorId"),
+    nik: ambilNilai("formNik"),
+    nama: ambilNilai("formNama"),
+    jabatan: ambilNilai("formJabatan"),
+    status: ambilNilai("formStatus"),
+    statusKontrak: ambilNilai("formStatusKontrak"),
+    tempatLahir: ambilNilai("formTempatLahir"),
+    tanggalLahir: ambilNilai("formTanggalLahir"),
+    jenisKelamin: ambilNilai("formJenisKelamin"),
+    nomorHp: ambilNilai("formNomorHp"),
+    doh: ambilNilai("formDoh"),
+    statusPerkawinan: ambilNilai("formStatusPerkawinan"),
+    tanggungan: ambilNilai("formTanggungan"),
+    nomorBpjsKesehatan: ambilNilai("formBpjsKesehatan"),
+    nomorBpjsKetenagakerjaan: ambilNilai("formBpjsKetenagakerjaan"),
+    tanggalBerakhirKontrak: ambilNilai("formTanggalBerakhirKontrak")
+  };
+
+  if (!/^[0-9]{16}$/.test(karyawan.nik)) {
+    showMessage("NIK harus terdiri dari 16 digit angka.", "error");
+    return;
+  }
+
+  if (!karyawan.nomorId || !karyawan.nama || !karyawan.jabatan) {
+    showMessage("Nomor ID, nama, dan jabatan wajib diisi.", "error");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "MENYIMPAN...";
+
+  try {
+    const token = await ambilTokenAdmin();
+    if (!token) {
+      throw new Error("Sesi Admin tidak ditemukan. Silakan login kembali.");
+    }
+
+    const action = sedangEdit ? "editKaryawanAdmin" : "tambahKaryawanAdmin";
+    const result = await apiRequest({
+      action: action,
+      idToken: token,
+      karyawan: karyawan
+    });
+
+    if (!result || result.success !== true) {
+      throw new Error(result && result.message
+        ? result.message
+        : "Server tidak mengonfirmasi penyimpanan data.");
+    }
+
+    showMessage(result.message || "Data berhasil disimpan.", "success");
+
+    if (sedangEdit) {
+      batalEditKaryawan();
+    } else {
+      document.getElementById("employeeAdminForm").reset();
+    }
+
+    await muatDashboardAdmin();
+    await muatDaftarKaryawan();
+  } catch (error) {
+    console.error("KESALAHAN SIMPAN KARYAWAN:", error);
+    const pesan = error && error.message
+      ? error.message
+      : "Terjadi kesalahan saat menyimpan data.";
+    showMessage(pesan, "error");
+    alert("PENYIMPANAN GAGAL\\n\\n" + pesan);
+  } finally {
+    button.disabled = false;
+    button.textContent = modeEditKaryawan
+      ? "SIMPAN PERUBAHAN"
+      : "SIMPAN KARYAWAN";
+  }
+});
+
+function tanggalUntukInputEdit(value){
+  if(value===null||value===undefined||value==="")return "";
+  const s=String(value).trim();
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s;
+  let m=s.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/);
+  if(m)return m[3]+"-"+String(m[2]).padStart(2,"0")+"-"+String(m[1]).padStart(2,"0");
+  // Format ISO dengan waktu, umumnya hasil ekspor atau penyimpanan tanggal.
+  m=s.match(/^(\d{4}-\d{2}-\d{2})[T ]/);
+  if(m)return m[1];
+  const d=new Date(s);
+  if(!Number.isNaN(d.getTime())){
+    const year=d.getFullYear();
+    const month=String(d.getMonth()+1).padStart(2,"0");
+    const day=String(d.getDate()).padStart(2,"0");
+    return year+"-"+month+"-"+day;
+  }
+  return "";
+}
+
+function isiNilaiEdit(id,value){
+  const el=document.getElementById(id);
+  if(!el)return;
+  const v=value===null||value===undefined?"":String(value).trim();
+  if(el.tagName==="SELECT" && v){
+    const cocok=Array.from(el.options).find(o=>o.value.toUpperCase()===v.toUpperCase());
+    if(cocok){el.value=cocok.value;return;}
+    // Nilai lama yang tidak ada di pilihan tetap ditampilkan agar tidak hilang saat edit.
+    const option=document.createElement("option");
+    option.value=v;
+    option.textContent=v;
+    el.appendChild(option);
+    el.value=v;
+    return;
+  }
+  el.value=v;
+}
+
+function mulaiEditKaryawan(k){
+  modeEditKaryawan=true;
+
+  document.getElementById("formKaryawanTitle").textContent="EDIT DATA KARYAWAN";
+  isiNilaiEdit("formNomorId",k.nomorId);
+  isiNilaiEdit("formNik",k.nik);
+  isiNilaiEdit("formNama",k.nama);
+  isiNilaiEdit("formJabatan",k.jabatan);
+  isiNilaiEdit("formStatus",String(k.status||"").toUpperCase()==="TIDAK AKTIF"?"TIDAK AKTIF":"AKTIF");
+  isiNilaiEdit("formStatusKontrak",k.statusKontrak);
+  isiNilaiEdit("formTempatLahir",k.tempatLahir);
+  isiNilaiEdit("formTanggalLahir",tanggalUntukInputEdit(k.tanggalLahirISO||k.tanggalLahir));
+  isiNilaiEdit("formJenisKelamin",k.jenisKelamin);
+  isiNilaiEdit("formNomorHp",k.nomorHp);
+  isiNilaiEdit("formDoh",tanggalUntukInputEdit(k.dohISO||k.doh));
+  isiNilaiEdit("formStatusPerkawinan",k.statusPerkawinan);
+  isiNilaiEdit("formTanggungan",k.tanggungan);
+  isiNilaiEdit("formBpjsKesehatan",k.nomorBpjsKesehatan);
+  isiNilaiEdit("formBpjsKetenagakerjaan",k.nomorBpjsKetenagakerjaan);
+  isiNilaiEdit("formTanggalBerakhirKontrak",tanggalUntukInputEdit(k.tanggalBerakhirKontrakISO||k.tanggalBerakhirKontrak));
+
+  document.getElementById("formNomorId").readOnly=true;
+  document.getElementById("saveEmployeeButton").textContent="SIMPAN PERUBAHAN";
+  document.getElementById("cancelEditButton").classList.remove("hidden");
+  document.getElementById("formHelp").textContent=
+    "Nomor ID tidak dapat diubah. Email pribadi dan status akun tidak diubah.";
+
+  bukaHalamanAdmin("addEmployee");
+  document.getElementById("formKaryawanTitle").scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
+}
+
+function batalEditKaryawan(){
+  modeEditKaryawan=false;
+
+  document.getElementById("employeeAdminForm").reset();
+  document.getElementById("formNomorId").readOnly=false;
+  document.getElementById("formKaryawanTitle").textContent="TAMBAH KARYAWAN BARU";
+  document.getElementById("saveEmployeeButton").textContent="SIMPAN KARYAWAN";
+  document.getElementById("cancelEditButton").classList.add("hidden");
+  document.getElementById("formHelp").textContent=
+    "Karyawan baru akan memiliki status akun Belum Aktivasi. Akun Firebase dibuat ketika karyawan melakukan aktivasi.";
+}
+
+async function ubahStatusKaryawan(k){
+  const statusSekarang=String(k.status).toUpperCase();
+  const statusBaru=statusSekarang==="AKTIF"?"TIDAK AKTIF":"AKTIF";
+
+  const konfirmasi=confirm(
+    "Apakah Anda yakin ingin mengubah status "+
+    k.nama+" menjadi "+statusBaru+"?"
+  );
+
+  if(!konfirmasi)return;
+
+  try{
+    const token=await ambilTokenAdmin();
+
+    const result=await apiRequest({
+      action:"ubahStatusKaryawanAdmin",
+      idToken:token,
+      nomorId:k.nomorId,
+      status:statusBaru
+    });
+
+    showMessage(result.message,"success");
+    await muatDashboardAdmin();
+    await muatDaftarKaryawan();
+
+  }catch(error){
+    showMessage(error.message,"error");
+  }
+}
+
+/************************************************************
+ * KELOLA PENGUMUMAN ADMIN
+ ************************************************************/
+function targetPengumumanTerpilih(){
+  return Array.from(document.querySelectorAll('input[name="announcementTarget"]:checked')).map(function(x){return x.value;});
+}
+
+document.querySelectorAll('input[name="announcementTarget"]').forEach(function(input){
+  input.addEventListener("change",function(){
+    const all=document.querySelector('input[name="announcementTarget"][value="SEMUA"]');
+    const tenant=document.querySelector('input[name="announcementTarget"][value="TENANT"]');
+    const company=Array.from(document.querySelectorAll('input[name="announcementTarget"]')).filter(function(x){return !["SEMUA","TENANT"].includes(x.value);});
+    if(input.value==="SEMUA"&&input.checked){
+      document.querySelectorAll('input[name="announcementTarget"]').forEach(function(x){if(x!==input)x.checked=false;});
+    }else if(input.checked){
+      all.checked=false;
+      if(input.value==="TENANT")company.forEach(function(x){x.checked=false;});
+      else if(company.includes(input))tenant.checked=false;
+    }
+  });
+});
+
+function resetFormPengumuman(){
+  document.getElementById("announcementAdminForm").reset();
+  document.getElementById("announcementRow").value="";
+  document.getElementById("announcementDate").value=new Date().toLocaleDateString("en-CA");
+  document.getElementById("announcementStatus").value="AKTIF";
+  document.querySelectorAll('input[name="announcementTarget"]').forEach(function(x){x.checked=false;});
+  document.getElementById("saveAnnouncementButton").textContent="SIMPAN PENGUMUMAN";
+  document.getElementById("cancelAnnouncementEdit").classList.add("hidden");
+}
+
+async function muatDaftarPengumumanAdmin(){
+  const box=document.getElementById("announcementAdminList");
+  const info=document.getElementById("announcementAdminMessage");
+  if(!box||!info)return;
+  box.replaceChildren();
+  info.textContent="Memuat daftar pengumuman...";
+  try{
+    const token=await ambilTokenAdmin();
+    const result=await apiRequest({action:"daftarPengumumanAdmin",idToken:token});
+    const daftar=Array.isArray(result.pengumuman)?result.pengumuman:[];
+    info.textContent="Total pengumuman: "+daftar.length;
+    if(!daftar.length){info.textContent="Belum ada pengumuman.";return;}
+    daftar.forEach(function(item){
+      const card=document.createElement("div");card.className="announcement-admin-item";
+      const title=document.createElement("strong");title.textContent=item.judul||"Tanpa judul";
+      const meta=document.createElement("p");meta.className="help-text";meta.textContent="Tanggal: "+(item.tanggal||"-")+" | Berakhir: "+(item.tanggalBerakhir||"-")+" | Status: "+(item.status||"-");
+      const target=document.createElement("p");target.className="help-text";target.textContent="Target: "+(item.target||"SEMUA");
+      const body=document.createElement("p");body.style.whiteSpace="pre-line";body.textContent=item.isi||"";
+      const actions=document.createElement("div");actions.className="announcement-admin-actions";
+      const edit=document.createElement("button");edit.type="button";edit.className="btn btn-small";edit.textContent="EDIT";edit.addEventListener("click",function(){editPengumuman(item);});
+      const del=document.createElement("button");del.type="button";del.className="btn btn-small btn-red";del.textContent="HAPUS";del.addEventListener("click",function(){hapusPengumuman(item);});
+      actions.append(edit,del);card.append(title,meta,target,body,actions);box.appendChild(card);
+    });
+  }catch(error){info.textContent="Gagal memuat pengumuman: "+error.message;}
+}
+
+function editPengumuman(item){
+  document.getElementById("announcementRow").value=item.baris;
+  document.getElementById("announcementTitle").value=item.judul||"";
+  document.getElementById("announcementBody").value=item.isi||"";
+  document.getElementById("announcementDate").value=item.tanggal||"";
+  document.getElementById("announcementExpiry").value=item.tanggalBerakhir||"";
+  document.getElementById("announcementStatus").value=item.status||"AKTIF";
+  const targets=String(item.target||"SEMUA").split(/[,;|]/).map(function(x){return x.trim().toUpperCase();});
+  document.querySelectorAll('input[name="announcementTarget"]').forEach(function(x){x.checked=targets.includes(x.value);});
+  document.getElementById("saveAnnouncementButton").textContent="SIMPAN PERUBAHAN";
+  document.getElementById("cancelAnnouncementEdit").classList.remove("hidden");
+  document.getElementById("announcementAdminSection").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+async function hapusPengumuman(item){
+  if(!confirm("Hapus pengumuman berikut?\\n\\n"+(item.judul||"Tanpa judul")+"\\n\\nPenghapusan tidak dapat dibatalkan."))return;
+  try{
+    const token=await ambilTokenAdmin();
+    const result=await apiRequest({action:"hapusPengumumanAdmin",idToken:token,baris:item.baris});
+    showMessage(result.message||"Pengumuman dihapus.","success");
+    await muatDaftarPengumumanAdmin();
+  }catch(error){showMessage(error.message,"error");}
+}
+
+document.getElementById("announcementAdminForm").addEventListener("submit",async function(event){
+  event.preventDefault();
+  const target=targetPengumumanTerpilih();
+  if(!target.length){showMessage("Pilih minimal satu target perusahaan.","error");return;}
+  const button=document.getElementById("saveAnnouncementButton");
+  button.disabled=true;button.textContent="MENYIMPAN...";
+  try{
+    const token=await ambilTokenAdmin();
+    const result=await apiRequest({
+      action:"simpanPengumumanAdmin",
+      idToken:token,
+      pengumuman:{
+        baris:document.getElementById("announcementRow").value,
+        judul:document.getElementById("announcementTitle").value.trim(),
+        isi:document.getElementById("announcementBody").value.trim(),
+        tanggal:document.getElementById("announcementDate").value,
+        tanggalBerakhir:document.getElementById("announcementExpiry").value,
+        status:document.getElementById("announcementStatus").value,
+        target:target
+      }
+    });
+    showMessage(result.message||"Pengumuman berhasil disimpan.","success");
+    resetFormPengumuman();
+    await muatDaftarPengumumanAdmin();
+  }catch(error){showMessage(error.message,"error");}
+  finally{button.disabled=false;button.textContent=document.getElementById("announcementRow").value?"SIMPAN PERUBAHAN":"SIMPAN PENGUMUMAN";}
+});
+
+document.getElementById("syncJenisSelect").addEventListener("change",function(){
+  document.getElementById("syncResult").textContent="";
+  if(document.getElementById("emailSlipNoticeResult"))resetPratinjauEmailSlip();
+  document.getElementById("syncResult").className="sync-result";
+  muatDaftarPeriodeSinkronisasi();
+});
+
+/************************************************************
+ * LOGOUT ADMIN
+ ************************************************************/
+async function logoutAdmin(){
+  resetPosisiScrollAdmin();
+  try{
+    await auth.signOut();
+  }catch(error){}
+
+  adminIdToken=null;
+
+  document.getElementById("adminDashboard").classList.add("hidden");
+  document.getElementById("loginTabs").classList.remove("hidden");
+  document.getElementById("adminForm").classList.remove("hidden");
+  document.getElementById("adminEmail").value="";
+  document.getElementById("adminPassword").value="";
+  document.getElementById("employeeTableBody").replaceChildren();
+  document.getElementById("syncPeriodSelect").replaceChildren();
+  document.getElementById("syncResult").textContent="";
+  document.getElementById("syncResult").className="sync-result";
+  document.getElementById("announcementAdminList").replaceChildren();
+  document.getElementById("announcementAdminMessage").textContent="";
+  resetFormPengumuman();
+
+  batalEditKaryawan();
+  showLogin("admin");
+  showMessage("Anda telah keluar dari portal.","success");
+}
+prosesCallbackAktivasiEmail();
+prosesCallbackResetPassword();
+
+// ============================================================
+// IMPOR MASSAL DATABASE ADMIN
+// ============================================================
+function unduhTemplateImporAdmin(){
+  const jenis=document.getElementById('bulkImportType').value;
+  const button=document.getElementById('downloadImportTemplateButton');
+  const box=document.getElementById('bulkImportResult');
+  box.className='sync-result info';
+  const templates={
+    karyawan:{nama:'Template_Database_Karyawan.xlsx',header:['NIK','Nomor ID','Nama Karyawan','Jabatan','Status','Status Kontrak','Tempat Lahir','Tanggal Lahir','Jenis Kelamin','Nomor HP','DOH','Status Perkawinan','Tanggungan','Nomor BPJS Kesehatan','Nomor BPJS Ketenagakerjaan','Tanggal Berakhir Kontrak']},
+    rekening:{nama:'Template_Database_Rekening.xlsx',header:['NIK','Nomor ID','Nama Karyawan','Nama Bank','Nomor Rekening','Nama Pemilik Rekening','Status Verifikasi','Tanggal Update']},
+    gaji:{nama:'Template_Input_Gaji_Bersih.xlsx',header:['Nomor ID','Periode','Gaji Bersih']}
+  };
+  const config=templates[jenis];
+  if(!config){box.textContent='Jenis template tidak dikenal.';return;}
+  if(typeof XLSX==='undefined'){
+    box.textContent='Library Excel belum termuat. Periksa koneksi internet, lalu muat ulang halaman Admin.';
+    return;
+  }
+  button.disabled=true;button.textContent='MENYIAPKAN TEMPLATE...';box.textContent='';
+  try{
+    const workbook=XLSX.utils.book_new();
+    const worksheet=XLSX.utils.aoa_to_sheet([config.header]);
+    worksheet['!cols']=config.header.map(function(h){return {wch:Math.max(16,String(h).length+3)};});
+
+    // Siapkan 1.000 baris input dan format kolom identitas/nomor sebagai TEKS.
+    // Dengan demikian Excel tidak menghapus angka 0 di depan saat data diketik.
+    const kolomTeks={
+      karyawan:[0,1,9,13,14],       // NIK, Nomor ID, Nomor HP, BPJS Kesehatan, BPJS Ketenagakerjaan
+      rekening:[0,1,4],             // NIK, Nomor ID, Nomor Rekening
+      gaji:[0]                      // Nomor ID
+    }[jenis]||[];
+    for(let r=1;r<=1000;r++){
+      kolomTeks.forEach(function(c){
+        const alamat=XLSX.utils.encode_cell({r:r,c:c});
+        worksheet[alamat]={t:'s',v:' ',z:'@'};
+      });
+    }
+    const selAkhir=XLSX.utils.encode_cell({r:1000,c:config.header.length-1});
+    worksheet['!ref']='A1:'+selAkhir;
+    XLSX.utils.book_append_sheet(workbook,worksheet,'Template');
+    XLSX.writeFile(workbook,config.nama,{bookType:'xlsx'});
+    box.textContent='Perintah unduh template telah diberikan: '+config.nama+'. Jika belum muncul, izinkan unduhan otomatis untuk situs portal ini.';
+  }catch(e){
+    box.textContent='Gagal membuat template Excel: '+(e.message||String(e));
+  }finally{
+    button.disabled=false;button.textContent='UNDUH TEMPLATE EXCEL';
+  }
+}
+
+function normalisasiPeriodeImporFrontend(nilai){
+  const teks=String(nilai===null||nilai===undefined?'':nilai).trim().replace(/\s+/g,' ');
+  if(!teks)return '';
+  const bulan={
+    jan:'Jan',january:'Jan',januari:'Jan',
+    feb:'Feb',february:'Feb',februari:'Feb',
+    mar:'Mar',march:'Mar',maret:'Mar',
+    apr:'Apr',april:'Apr',
+    may:'Mei',mei:'Mei',
+    jun:'Jun',june:'Jun',juni:'Jun',
+    jul:'Jul',july:'Jul',juli:'Jul',
+    aug:'Agu',august:'Agu',agu:'Agu',agustus:'Agu',
+    sep:'Sep',september:'Sep',
+    oct:'Okt',october:'Okt',okt:'Okt',oktober:'Okt',
+    nov:'Nov',november:'Nov',
+    dec:'Des',december:'Des',des:'Des',desember:'Des'
+  };
+  const cocok=teks.match(/^([A-Za-zÀ-ÿ]+)(\s+)(\d{4})$/);
+  if(cocok&&bulan[cocok[1].toLowerCase()])return bulan[cocok[1].toLowerCase()]+' '+cocok[3];
+  const balik=teks.match(/^(\d{4})(\s+)([A-Za-zÀ-ÿ]+)$/);
+  if(balik&&bulan[balik[3].toLowerCase()])return balik[1]+' '+bulan[balik[3].toLowerCase()];
+  return teks;
+}
+
+async function pratinjauImporMassalAdmin(){
+  const file=document.getElementById('bulkImportFile').files[0];
+  const jenis=document.getElementById('bulkImportType').value;
+  const button=document.getElementById('previewBulkImportButton');
+  const confirm=document.getElementById('confirmBulkImportButton');
+  const box=document.getElementById('bulkImportResult');
+  const preview=document.getElementById('bulkImportPreview');
+  confirm.disabled=true;bulkImportPreviewToken=null;preview.innerHTML='';
+  box.className='sync-result info';
+  if(!file){box.textContent='Pilih file Excel terlebih dahulu.';return;}
+  if(!/\.xlsx$/i.test(file.name)){box.className='sync-result error';box.textContent='Format file harus .xlsx.';return;}
+  button.disabled=true;button.textContent='MEMBACA FILE...';box.textContent='Membaca file Excel dan menyiapkan preview...';
+  try{
+    if(typeof XLSX==='undefined')throw new Error('Library pembaca Excel belum termuat. Muat ulang halaman Admin.');
+    const buffer=await file.arrayBuffer();
+    const workbook=XLSX.read(buffer,{type:'array',cellDates:false,cellText:true,cellNF:true});
+    const sheet=workbook.Sheets[workbook.SheetNames[0]];
+    const rows=XLSX.utils.sheet_to_json(sheet,{header:1,defval:'',raw:false});
+    if(rows.length<2)throw new Error('File hanya berisi header atau tidak ada data.');
+    // Field identitas/nomor harus dibaca sebagai teks. Jika Excel menyimpan
+    // sebagai angka tanpa format nol di depan, nilai aslinya sudah hilang.
+    // BPJS Ketenagakerjaan (indeks 14) tidak diwajibkan berupa teks saat dibaca: nomor yang ada saat ini memang tidak memakai nol di depan. Nilai numeriknya tetap diubah menjadi string oleh sheet_to_json sebelum dikirim ke API.
+    const kolomIdentitas={karyawan:[0,1,9,13],rekening:[0,1,4],gaji:[0]}[jenis]||[];
+    for(let i=1;i<rows.length;i++){
+      kolomIdentitas.forEach(function(c){
+        const cell=sheet[XLSX.utils.encode_cell({r:i,c:c})];
+        if(!cell || cell.v===undefined || cell.v===null || String(cell.v).trim()==='')return;
+        if(cell.t==='n'){
+          const format=String(cell.z||'');
+          const tampilan=String(cell.w||XLSX.utils.format_cell(cell)||'').trim();
+          // Terima angka hanya jika format angka Excel secara eksplisit
+          // menyimpan pola nol di depan dan hasil tampilannya memang berawalan 0.
+          if(/0{2,}/.test(format) && /^0\d+$/.test(tampilan)){
+            rows[i][c]=tampilan;
+            return;
+          }
+          const namaKolom=(jenis==='karyawan'?['NIK','Nomor ID','','','','','','','','Nomor HP','','','','Nomor BPJS Kesehatan','Nomor BPJS Ketenagakerjaan']:jenis==='rekening'?['NIK','Nomor ID','','','Nomor Rekening']:['Nomor ID'])[c]||'Kolom '+(c+1);
+          throw new Error(namaKolom+' pada baris Excel '+(i+1)+' masih tersimpan sebagai ANGKA. Untuk menjaga digit awal, ubah kolom tersebut menjadi format Teks, lalu ketik ulang nilainya persis seperti nomor aslinya. Setelah itu unggah kembali.');
+        }
+        if(cell.t==='s' || cell.t==='str') rows[i][c]=String(cell.v).trim();
+      });
+    }
+    const expected={karyawan:16,rekening:8,gaji:3}[jenis];
+    const headerRow=rows[0].map(v=>String(v||'').trim());
+    const jumlahHeaderTerisi=headerRow.filter(v=>v!=='').length;
+    if(jumlahHeaderTerisi!==expected)throw new Error('Jumlah kolom template tidak sesuai. Template '+document.getElementById('bulkImportType').selectedOptions[0].text+' harus berisi tepat '+expected+' kolom tanpa kolom No. Kolom No dibuat otomatis di Google Sheets.');
+    const headers=headerRow.slice(0,expected);
+    const templates={
+      karyawan:['NIK','Nomor ID','Nama Karyawan','Jabatan','Status','Status Kontrak','Tempat Lahir','Tanggal Lahir','Jenis Kelamin','Nomor HP','DOH','Status Perkawinan','Tanggungan','Nomor BPJS Kesehatan','Nomor BPJS Ketenagakerjaan','Tanggal Berakhir Kontrak'],
+      rekening:['NIK','Nomor ID','Nama Karyawan','Nama Bank','Nomor Rekening','Nama Pemilik Rekening','Status Verifikasi','Tanggal Update'],
+      gaji:['Nomor ID','Periode','Gaji Bersih']
+    };
+    if(headers.join('|')!==templates[jenis].join('|'))throw new Error('Header Excel tidak sesuai template '+document.getElementById('bulkImportType').selectedOptions[0].text+'. Unduh template terbaru dan jangan ubah nama/urutan kolom.');
+    const data=rows.slice(1)
+      .filter(r=>r.some(v=>String(v||'').trim()!==''))
+      .map(function(r){
+        const row=r.slice(0,expected);
+        // Normalisasi langsung sebelum preview; API juga mengulang normalisasi di server.
+        if(jenis==='gaji'&&row.length>1)row[1]=normalisasiPeriodeImporFrontend(row[1]);
+        return row;
+      });
+    if(!data.length)throw new Error('Tidak ada baris data untuk diimpor.');
+    if(data.length>500)throw new Error('Maksimal 1.000 baris per proses.');
+    const token=await ambilTokenAdmin();
+    const result=await apiRequest({action:'pratinjauImporMassalAdmin',idToken:token,jenis:jenis,baris:data});
+    bulkImportPreviewToken=result.tokenImpor;
+    box.className='sync-result '+(result.invalid||result.duplikat?'info':'success');
+    box.textContent='Preview selesai. Total: '+result.jumlahBaris+' | Baru: '+result.baru+' | Diperbarui: '+result.diperbarui+' | Tidak valid: '+result.invalid+' | Duplikat: '+result.duplikat;
+    const rowsHtml=result.detail.map(d=>'<tr><td>'+d.baris+'</td><td>'+d.status+'</td><td>'+escapeHtmlImpor(d.alasan||'-')+'</td></tr>').join('');
+    preview.innerHTML='<div style="overflow-x:auto;margin-top:12px"><table class="admin-table" style="width:100%"><thead><tr><th>Baris Excel</th><th>Status</th><th>Keterangan</th></tr></thead><tbody>'+rowsHtml+'</tbody></table></div>';
+    confirm.disabled=!result.siapKonfirmasi;
+    if(result.invalid||result.duplikat)box.textContent+=' . Baris bermasalah tidak akan diproses.';
+  }catch(e){box.className='sync-result error';box.textContent='Gagal membuat preview: '+(e.message||String(e));}
+  finally{button.disabled=false;button.textContent='UNGGAH & LIHAT PREVIEW';}
+}
+
+async function konfirmasiImporMassalAdmin(){
+  if(!bulkImportPreviewToken){document.getElementById('bulkImportResult').textContent='Preview tidak tersedia. Unggah file kembali.';return;}
+  const ok=confirm('Apakah Anda yakin memproses seluruh baris yang valid pada preview? Data yang sudah ada akan diperbarui sesuai aturan impor.');
+  if(!ok)return;
+  const button=document.getElementById('confirmBulkImportButton');button.disabled=true;button.textContent='MEMPROSES...';
+  const box=document.getElementById('bulkImportResult');
+  box.className='sync-result info';
+  box.textContent='Impor sedang diproses...';
+  try{
+    const token=await ambilTokenAdmin();
+    const result=await apiRequest({action:'konfirmasiImporMassalAdmin',idToken:token,tokenImpor:bulkImportPreviewToken});
+    box.className='sync-result success';
+    box.textContent=result.message+' Ditambahkan: '+result.ditambahkan+' | Diperbarui: '+result.diperbarui+' | Total: '+result.total+'.';
+    bulkImportPreviewToken=null;document.getElementById('bulkImportPreview').innerHTML='';document.getElementById('bulkImportFile').value='';
+    await muatDashboardAdmin();await muatDaftarKaryawan();
+  }catch(e){box.className='sync-result error';box.textContent='Impor gagal diproses: '+(e.message||String(e));button.disabled=false;}
+  finally{button.textContent='KONFIRMASI & PROSES IMPOR';}
+}
+function escapeHtmlImpor(value){return String(value).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+document.getElementById('bulkImportType').addEventListener('change',function(){bulkImportPreviewToken=null;document.getElementById('confirmBulkImportButton').disabled=true;document.getElementById('bulkImportPreview').innerHTML='';document.getElementById('bulkImportResult').textContent='';document.getElementById('bulkImportResult').className='sync-result';});
+document.getElementById('bulkImportFile').addEventListener('change',function(){bulkImportPreviewToken=null;document.getElementById('confirmBulkImportButton').disabled=true;document.getElementById('bulkImportPreview').innerHTML='';});
+
+</script>
+</body>
+</html>
