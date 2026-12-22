@@ -236,6 +236,20 @@ body{padding:8px}
 @media(max-width:850px){.admin-layout{margin:-30px;min-height:calc(100vh - 40px)}.admin-sidebar{width:205px;flex-basis:205px}.admin-main{padding:18px}}
 @media(max-width:650px){.admin-layout{display:block;margin:-18px;min-height:calc(100vh - 40px);border-radius:12px;overflow:visible}.admin-sidebar{width:100%;height:auto;max-height:none;overflow:visible;padding:10px 12px;position:sticky;top:0;z-index:100}.admin-brand{padding:2px 4px 10px;margin-bottom:9px}.admin-brand img{width:42px;height:42px}.admin-nav{display:flex;overflow-x:auto;gap:6px;padding-bottom:3px}.admin-nav button{width:auto;flex:0 0 auto;white-space:nowrap;padding:10px;font-size:11px}.admin-nav-icon{width:auto}.admin-sidebar-foot{display:none}.admin-main{padding:13px}.admin-main-head{padding:13px}.admin-main-head h2{font-size:17px}.admin-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-section{padding:13px}.admin-top{margin-bottom:10px}}
 
+
+.document-list{display:grid;gap:10px;margin-top:12px}
+.document-item{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 14px;border:1px solid #dce7f3;border-radius:10px;background:#fff}
+.document-item strong{display:block;color:#174d83;font-size:14px;overflow-wrap:anywhere}
+.document-item small{display:block;color:#718096;font-size:11px;margin-top:4px;overflow-wrap:anywhere}
+.document-actions{display:flex;gap:8px;flex-wrap:wrap}
+.document-actions a{display:inline-block;padding:9px 12px;border-radius:8px;background:#1769aa;color:#fff;text-decoration:none;font-size:11px;font-weight:700;white-space:nowrap}
+.document-actions a[aria-disabled="true"]{opacity:.5;pointer-events:none}
+.document-empty{border:1px dashed #cbd8e8;border-radius:11px;padding:22px 16px;text-align:center;background:#f8fbff;color:#61738a;line-height:1.7;font-size:13px}
+@media(max-width:600px){.document-item{align-items:flex-start;flex-direction:column}.document-actions{width:100%}}
+
+/* Portal B khusus karyawan: fitur Admin, aktivasi, dan reset hanya tersedia di Portal A. */
+#activationTab,#adminTab,#activationForm,#adminForm,#passwordResetPanel,#adminDashboard,#forgotPasswordButton{display:none!important}
+
 </style>
 </head>
 <body>
@@ -265,7 +279,8 @@ body{padding:8px}
       </div>
     </div>
     <button class="btn" id="employeeLoginButton" type="submit" style="width:100%">LOGIN KARYAWAN</button>
-    <button type="button" id="forgotPasswordButton" class="forgot-password-link">LUPA PASSWORD?</button>
+    <p class="help-text" style="text-align:center;margin-top:14px">Aktivasi akun dan reset password dilakukan melalui <a href="https://script.google.com/macros/s/AKfycbwF7jBgpm2NUMR9gx9MDRR7uB2RQYY3oGBra5MXpa2LeEZlzPereJBLwqlj_uZLKm9atQ/exec" target="_blank" rel="noopener noreferrer">Portal A</a>.</p>
+    <button type="button" id="forgotPasswordButton" class="forgot-password-link" style="display:none">LUPA PASSWORD?</button>
   </form>
 
   <form id="activationForm" class="hidden">
@@ -432,7 +447,7 @@ body{padding:8px}
 
     <section id="employeeView-guide" class="employee-service-panel hidden">
       <div class="employee-service-head"><h3>PANDUAN KARYAWAN</h3><button class="employee-back" type="button" data-back-menu>← Menu Utama</button></div>
-      <div class="employee-guide-empty"><strong>Dokumen Panduan Karyawan</strong>Daftar panduan akan ditampilkan di halaman ini setelah fitur pengelolaan dokumen terhubung dan diuji pada backend. Saat ini belum ada dokumen yang dapat ditampilkan.</div>
+      <div id="daftarDokumenKaryawan" class="document-list"><p>Memuat dokumen panduan...</p></div>
     </section>
 
     <section id="employeeView-contact" class="employee-service-panel hidden">
@@ -657,7 +672,7 @@ body{padding:8px}
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
 let bulkImportPreviewToken=null;
-const API_URL="https://portal-b-rpm-weda.payrollrpmweda.workers.dev";
+const API_URL="https://rpm-weda-api-test.payrollrpmweda.workers.dev";
 
 const firebaseConfig={
   apiKey:"AIzaSyD_Xw_FICO4MTWySmd6RJeTq3TH5Q488gQ",
@@ -791,6 +806,31 @@ function clearMessage(){
 function hanyaAngka(input){input.value=input.value.replace(/\D/g,"")}
 
 
+async function muatDokumenKaryawan(){
+  const box=document.getElementById("daftarDokumenKaryawan");
+  if(!box)return;
+  box.replaceChildren();
+  const loading=document.createElement("p");loading.textContent="Memuat dokumen panduan...";box.appendChild(loading);
+  try{
+    if(!employeeIdToken||Date.now()>=employeeTokenExpiresAt)throw new Error("Sesi login telah berakhir. Silakan login kembali.");
+    const result=await apiRequest({action:"daftarDokumenPanduanKaryawan",idToken:employeeIdToken});
+    const daftar=Array.isArray(result.dokumen)?result.dokumen:[];
+    box.replaceChildren();
+    if(!daftar.length){const empty=document.createElement("p");empty.className="document-empty";empty.textContent="Belum ada dokumen panduan yang tersedia.";box.appendChild(empty);return;}
+    daftar.forEach(function(item){
+      const row=document.createElement("div");row.className="document-item";
+      const detail=document.createElement("div");
+      const title=document.createElement("strong");title.textContent=item.judul||item.namaFile||"Dokumen Panduan";
+      const meta=document.createElement("small");meta.textContent=(item.namaFile||"")+(item.tanggalUpload?" • Diunggah "+item.tanggalUpload:"");
+      detail.append(title,meta);
+      const actions=document.createElement("div");actions.className="document-actions";
+      const link=document.createElement("a");link.href=item.url||"#";link.target="_blank";link.rel="noopener noreferrer";link.textContent="BUKA DOKUMEN";
+      if(!item.url){link.removeAttribute("href");link.setAttribute("aria-disabled","true");}
+      actions.appendChild(link);row.append(detail,actions);box.appendChild(row);
+    });
+  }catch(error){box.replaceChildren();const failed=document.createElement("p");failed.className="document-empty";failed.textContent=error.message||"Gagal memuat dokumen panduan.";box.appendChild(failed);}
+}
+
 function tampilkanMenuUtamaKaryawan(){
   const posisiSekarang=bacaPosisiScroll();
   if(halamanKaryawanAktif)posisiScrollKaryawan[halamanKaryawanAktif]=posisiSekarang;
@@ -815,6 +855,7 @@ function bukaLayananKaryawan(nama){
   const panel=document.getElementById("employeeView-"+nama);
   if(panel)panel.classList.remove("hidden");
   halamanKaryawanAktif=nama;
+  if(nama==="guide")muatDokumenKaryawan();
   pulihkanPosisiScroll(posisiTujuan);
 }
 document.querySelectorAll("[data-employee-view]").forEach(function(button){
