@@ -251,6 +251,10 @@ body{padding:8px}
 #activationTab,#adminTab,#activationForm,#adminForm,#passwordResetPanel,#adminDashboard,#forgotPasswordButton{display:none!important}
 
 </style>
+<style id="portal-b-employee-only">
+/* Portal B produksi: hanya antarmuka karyawan. Aktivasi/reset tetap melalui Portal A. */
+#activationTab,#adminTab,#activationForm,#passwordResetPanel,#adminForm,#adminDashboard,#forgotPasswordButton{display:none!important}
+</style>
 </head>
 <body>
 <div class="container">
@@ -672,7 +676,7 @@ body{padding:8px}
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
 let bulkImportPreviewToken=null;
-const API_URL="https://rpm-weda-api-test.payrollrpmweda.workers.dev";
+const API_URL="https://portal-b-rpm-weda.payrollrpmweda.workers.dev";
 
 const firebaseConfig={
   apiKey:"AIzaSyD_Xw_FICO4MTWySmd6RJeTq3TH5Q488gQ",
@@ -2538,8 +2542,7 @@ async function logoutAdmin(){
   showLogin("admin");
   showMessage("Anda telah keluar dari portal.","success");
 }
-prosesCallbackAktivasiEmail();
-prosesCallbackResetPassword();
+// Aktivasi akun dan reset password hanya dilakukan melalui Portal A.
 
 // ============================================================
 // IMPOR MASSAL DATABASE ADMIN
