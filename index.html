@@ -439,7 +439,7 @@ body{padding:8px}
 
     <section id="employeeView-salary" class="employee-service-panel hidden">
       <div class="employee-service-head"><h3>SLIP GAJI</h3><button class="employee-back" type="button" data-back-menu>← Menu Utama</button></div>
-      <div class="employee-card"><h3>PENGHASILAN BERSIH TERAKHIR</h3><div id="latestNetPay" class="big-value">Belum tersedia</div><p id="latestNetPayPeriod">Belum ada nominal gaji bersih.</p></div>
+      <div class="employee-card"><h3>TOTAL PENDAPATAN TERAKHIR</h3><div id="latestGrossIncome" class="big-value">Belum tersedia</div></div><div class="employee-card"><h3>TOTAL POTONGAN TERAKHIR</h3><div id="latestDeduction" class="big-value">Belum tersedia</div></div><div class="employee-card"><h3>GAJI BERSIH TERAKHIR</h3><div id="latestNetPay" class="big-value">Belum tersedia</div><p id="latestNetPayPeriod">Belum ada nominal gaji bersih.</p></div>
       <div class="employee-card"><h3>GRAFIK PENGHASILAN BERSIH</h3><p class="dashboard-subtitle">Berdasarkan nominal gaji bersih yang tercatat pada riwayat slip.</p><div id="incomeChart" class="chart-list"><p>Memuat grafik...</p></div></div>
       <h2 class="section-title">RIWAYAT SLIP GAJI</h2><div id="slipList"><div class="empty-slip">Memuat data slip gaji...</div></div>
     </section>
@@ -542,13 +542,13 @@ body{padding:8px}
     <div class="admin-section admin-page" data-admin-content="import" id="bulkImportAdminSection">
       <h3>UNDUH TEMPLATE & IMPOR DATA MASSAL</h3>
       <div class="sync-info">Unduh template Excel sesuai database, isi datanya, lalu unggah kembali. Sistem menampilkan preview terlebih dahulu. Data tidak akan disimpan sebelum Admin menekan tombol konfirmasi.</div>
-      <div class="form-group"><label for="bulkImportType">Jenis Database</label><select id="bulkImportType"><option value="karyawan">Database karyawan (16 kolom template)</option><option value="rekening">Database Rekening (8 kolom template)</option><option value="gaji">Input Gaji Bersih (3 kolom template)</option></select></div>
+      <div class="form-group"><label for="bulkImportType">Jenis Database</label><select id="bulkImportType"><option value="karyawan">Database karyawan (16 kolom template)</option><option value="rekening">Database Rekening (7 kolom template)</option><option value="gaji">Input Gaji Bersih (5 kolom template)</option></select></div>
       <div class="sync-actions"><button class="btn btn-secondary" type="button" id="downloadImportTemplateButton" onclick="unduhTemplateImporAdmin()">UNDUH TEMPLATE EXCEL</button></div>
       <div class="form-group"><label for="bulkImportFile">Pilih file Excel (.xlsx)</label><input type="file" id="bulkImportFile" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></div>
       <div class="sync-actions"><button class="btn" type="button" id="previewBulkImportButton" onclick="pratinjauImporMassalAdmin()">UNGGAH & LIHAT PREVIEW</button><button class="btn btn-green" type="button" id="confirmBulkImportButton" onclick="konfirmasiImporMassalAdmin()" disabled>KONFIRMASI & PROSES IMPOR</button></div>
       <div id="bulkImportResult" class="sync-result" aria-live="polite"></div>
       <div id="bulkImportPreview"></div>
-      <p class="help-text">Maksimal 1.000 baris per proses. Template Excel: Database karyawan 16 kolom, Database Rekening 8 kolom, dan Input Gaji Bersih 3 kolom (tanpa kolom No). Kolom No pada Google Sheets dibuat otomatis oleh sistem. Nomor ID ganda dan baris tidak valid ditandai dan tidak diproses. Data lama tidak pernah dihapus; sel kosong pada file impor mempertahankan nilai lama.</p>
+      <p class="help-text">Maksimal 1.000 baris per proses. Template Excel mengikuti susunan kolom database: Database karyawan 16 kolom, Database Rekening 7 kolom, dan Input Gaji Bersih 5 kolom (tanpa kolom No). Kolom No pada Google Sheets dibuat otomatis. Kolom tanggal wajib menggunakan format DD/MM/YYYY (contoh: 25/12/2026); tanggal akan disimpan sebagai tanggal, bukan teks. Nomor ID ganda dan baris tidak valid ditandai dan tidak diproses. Data lama tidak dihapus; sel kosong mempertahankan nilai lama.</p>
     </div>
 
     <div class="admin-section admin-page" data-admin-content="announcements" id="announcementAdminSection">
@@ -1334,8 +1334,10 @@ async function muatDashboardKaryawan(){
   document.getElementById("phoneUpdateInfo").textContent="Nomor HP dapat diperbarui melalui ikon edit.";
 
   const gaji=result.gajiBersihTerakhir;
-  document.getElementById("latestNetPay").textContent=gaji?formatRupiah(gaji.gajiBersih):"Belum tersedia";
-  document.getElementById("latestNetPayPeriod").textContent=gaji?"Bulan gaji: "+(gaji.bulanGaji||"-")+" | Periode: "+(gaji.periodeKerja||"-"):"Nominal gaji bersih belum tersedia.";
+  document.getElementById("latestGrossIncome").textContent=gaji&&gaji.totalPendapatan!==null&&gaji.totalPendapatan!==undefined?formatRupiah(gaji.totalPendapatan):"Belum tersedia";
+  document.getElementById("latestDeduction").textContent=gaji&&gaji.totalPotongan!==null&&gaji.totalPotongan!==undefined?formatRupiah(gaji.totalPotongan):"Belum tersedia";
+  document.getElementById("latestNetPay").textContent=gaji&&gaji.gajiBersih!==null&&gaji.gajiBersih!==undefined?formatRupiah(gaji.gajiBersih):"Belum tersedia";
+  document.getElementById("latestNetPayPeriod").textContent=gaji?"Bulan gaji: "+(gaji.bulanGaji||"-")+" | Periode: "+(gaji.periodeKerja||"-"):"Data gaji belum tersedia.";
 
   const rekening=result.rekening||{};
   const bankBox=document.getElementById("bankInformation");
@@ -1449,6 +1451,8 @@ async function muatDaftarSlip(){
 
       const detail=document.createElement("p");
       detail.textContent="Periode kerja: "+(slip.periodeKerja||"-")+" | Dibayar: "+(slip.tanggalDibayar||"-");
+      const breakdown=document.createElement("p");
+      breakdown.textContent="Total pendapatan: "+(slip.totalPendapatan!==null&&slip.totalPendapatan!==undefined?formatRupiah(slip.totalPendapatan):"-")+" | Total potongan: "+(slip.totalPotongan!==null&&slip.totalPotongan!==undefined?formatRupiah(slip.totalPotongan):"-")+" | Gaji bersih: "+(slip.gajiBersih!==null&&slip.gajiBersih!==undefined?formatRupiah(slip.gajiBersih):"-");
 
       const button=document.createElement("button");
       button.className="download-btn";
@@ -1460,6 +1464,7 @@ async function muatDaftarSlip(){
 
       item.appendChild(title);
       item.appendChild(detail);
+      item.appendChild(breakdown);
       item.appendChild(button);
       slipList.appendChild(item);
     });
@@ -1548,6 +1553,8 @@ function logoutKaryawan(){
   document.getElementById("notificationList").replaceChildren();
   document.getElementById("notificationCount").textContent="0";
   document.getElementById("notificationCount").classList.add("hidden");
+  document.getElementById("latestGrossIncome").textContent="Belum tersedia";
+  document.getElementById("latestDeduction").textContent="Belum tersedia";
   document.getElementById("latestNetPay").textContent="Belum tersedia";
   document.getElementById("latestNetPayPeriod").textContent="Belum ada nominal gaji bersih.";
 
@@ -2554,8 +2561,8 @@ function unduhTemplateImporAdmin(){
   box.className='sync-result info';
   const templates={
     karyawan:{nama:'Template_Database_Karyawan.xlsx',header:['NIK','Nomor ID','Nama Karyawan','Jabatan','Status','Status Kontrak','Tempat Lahir','Tanggal Lahir','Jenis Kelamin','Nomor HP','DOH','Status Perkawinan','Tanggungan','Nomor BPJS Kesehatan','Nomor BPJS Ketenagakerjaan','Tanggal Berakhir Kontrak']},
-    rekening:{nama:'Template_Database_Rekening.xlsx',header:['NIK','Nomor ID','Nama Karyawan','Nama Bank','Nomor Rekening','Nama Pemilik Rekening','Status Verifikasi','Tanggal Update']},
-    gaji:{nama:'Template_Input_Gaji_Bersih.xlsx',header:['Nomor ID','Periode','Gaji Bersih']}
+    rekening:{nama:'Template_Database_Rekening.xlsx',header:['Nomor ID','Nama Karyawan','Nama Bank','Nomor Rekening','Nama Pemilik Rekening','Status Verifikasi','Tanggal Update']},
+    gaji:{nama:'Template_Input_Gaji_Bersih.xlsx',header:['Nomor ID','Periode','Total Pendapatan','Total Potongan','Gaji Bersih']}
   };
   const config=templates[jenis];
   if(!config){box.textContent='Jenis template tidak dikenal.';return;}
@@ -2573,7 +2580,7 @@ function unduhTemplateImporAdmin(){
     // Dengan demikian Excel tidak menghapus angka 0 di depan saat data diketik.
     const kolomTeks={
       karyawan:[0,1,9,13,14],       // NIK, Nomor ID, Nomor HP, BPJS Kesehatan, BPJS Ketenagakerjaan
-      rekening:[0,1,4],             // NIK, Nomor ID, Nomor Rekening
+      rekening:[0,3],                // Nomor ID, Nomor Rekening
       gaji:[0]                      // Nomor ID
     }[jenis]||[];
     for(let r=1;r<=1000;r++){
@@ -2660,15 +2667,15 @@ async function pratinjauImporMassalAdmin(){
         if(cell.t==='s' || cell.t==='str') rows[i][c]=String(cell.v).trim();
       });
     }
-    const expected={karyawan:16,rekening:8,gaji:3}[jenis];
+    const expected={karyawan:16,rekening:7,gaji:5}[jenis];
     const headerRow=rows[0].map(v=>String(v||'').trim());
     const jumlahHeaderTerisi=headerRow.filter(v=>v!=='').length;
     if(jumlahHeaderTerisi!==expected)throw new Error('Jumlah kolom template tidak sesuai. Template '+document.getElementById('bulkImportType').selectedOptions[0].text+' harus berisi tepat '+expected+' kolom tanpa kolom No. Kolom No dibuat otomatis di Google Sheets.');
     const headers=headerRow.slice(0,expected);
     const templates={
       karyawan:['NIK','Nomor ID','Nama Karyawan','Jabatan','Status','Status Kontrak','Tempat Lahir','Tanggal Lahir','Jenis Kelamin','Nomor HP','DOH','Status Perkawinan','Tanggungan','Nomor BPJS Kesehatan','Nomor BPJS Ketenagakerjaan','Tanggal Berakhir Kontrak'],
-      rekening:['NIK','Nomor ID','Nama Karyawan','Nama Bank','Nomor Rekening','Nama Pemilik Rekening','Status Verifikasi','Tanggal Update'],
-      gaji:['Nomor ID','Periode','Gaji Bersih']
+      rekening:['Nomor ID','Nama Karyawan','Nama Bank','Nomor Rekening','Nama Pemilik Rekening','Status Verifikasi','Tanggal Update'],
+      gaji:['Nomor ID','Periode','Total Pendapatan','Total Potongan','Gaji Bersih']
     };
     if(headers.join('|')!==templates[jenis].join('|'))throw new Error('Header Excel tidak sesuai template '+document.getElementById('bulkImportType').selectedOptions[0].text+'. Unduh template terbaru dan jangan ubah nama/urutan kolom.');
     const data=rows.slice(1)
