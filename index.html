@@ -176,7 +176,7 @@ body{padding:8px}
 #employeeDashboard{max-width:100%;color:#172b4d}
 .employee-topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border:1px solid #e4eaf2;border-radius:14px;background:#fff;margin-bottom:20px}
 .employee-brand{display:flex;align-items:center;gap:13px;min-width:0}
-.employee-brand img{width:58px;height:48px;object-fit:contain}
+.employee-brand img{width:58px;height:48px;object-fit:contain;display:block;flex:0 0 auto}
 .employee-brand-title{font-weight:800;color:#174d83;font-size:17px;line-height:1.35}
 .employee-brand-title small{display:block;color:#758399;font-size:12px;font-weight:500}
 .employee-top-actions{display:flex;align-items:center;gap:10px}
@@ -202,17 +202,6 @@ body{padding:8px}
 .employee-service-panel .employee-card{margin:0 0 13px}
 .employee-service-panel .employee-card:last-child{margin-bottom:0}
 .employee-service-panel .section-title{margin-top:16px}
-.document-upload-form{background:#f8fbff;border:1px solid #dce7f3;border-radius:12px;padding:16px;margin:12px 0 16px}
-.document-list{display:grid;gap:10px;margin:12px 0}
-.document-item{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 14px;border:1px solid #dce7f3;border-radius:10px;background:#fff}
-.document-item strong{display:block;color:#174d83;font-size:14px;overflow-wrap:anywhere}
-.document-item small{display:block;color:#718096;font-size:11px;margin-top:4px;overflow-wrap:anywhere}
-.document-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.document-actions a,.document-delete{display:inline-block;border:0;border-radius:7px;padding:9px 12px;font-size:11px;font-weight:700;text-decoration:none;cursor:pointer}
-.document-actions a{background:#1765a5;color:#fff}
-.document-delete{background:#b42318;color:#fff}
-.document-empty{border:1px dashed #cbd8e8;border-radius:11px;padding:22px 16px;text-align:center;background:#f8fbff;color:#61738a;line-height:1.7;font-size:13px}
-@media(max-width:600px){.document-item{align-items:flex-start;flex-direction:column}.document-actions{width:100%}}
 .employee-guide-empty{border:1px dashed #cbd8e8;border-radius:11px;padding:25px 16px;text-align:center;background:#f8fbff;color:#61738a;line-height:1.7;font-size:13px}
 .employee-guide-empty strong{display:block;color:#174d83;font-size:15px;margin-bottom:5px}
 .employee-contact-card{background:#f3f8ff;border:1px solid #dce9f8;border-radius:12px;padding:20px;text-align:center}
@@ -247,12 +236,30 @@ body{padding:8px}
 @media(max-width:850px){.admin-layout{margin:-30px;min-height:calc(100vh - 40px)}.admin-sidebar{width:205px;flex-basis:205px}.admin-main{padding:18px}}
 @media(max-width:650px){.admin-layout{display:block;margin:-18px;min-height:calc(100vh - 40px);border-radius:12px;overflow:visible}.admin-sidebar{width:100%;height:auto;max-height:none;overflow:visible;padding:10px 12px;position:sticky;top:0;z-index:100}.admin-brand{padding:2px 4px 10px;margin-bottom:9px}.admin-brand img{width:42px;height:42px}.admin-nav{display:flex;overflow-x:auto;gap:6px;padding-bottom:3px}.admin-nav button{width:auto;flex:0 0 auto;white-space:nowrap;padding:10px;font-size:11px}.admin-nav-icon{width:auto}.admin-sidebar-foot{display:none}.admin-main{padding:13px}.admin-main-head{padding:13px}.admin-main-head h2{font-size:17px}.admin-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-section{padding:13px}.admin-top{margin-bottom:10px}}
 
+
+.document-list{display:grid;gap:10px;margin-top:12px}
+.document-item{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 14px;border:1px solid #dce7f3;border-radius:10px;background:#fff}
+.document-item strong{display:block;color:#174d83;font-size:14px;overflow-wrap:anywhere}
+.document-item small{display:block;color:#718096;font-size:11px;margin-top:4px;overflow-wrap:anywhere}
+.document-actions{display:flex;gap:8px;flex-wrap:wrap}
+.document-actions a{display:inline-block;padding:9px 12px;border-radius:8px;background:#1769aa;color:#fff;text-decoration:none;font-size:11px;font-weight:700;white-space:nowrap}
+.document-actions a[aria-disabled="true"]{opacity:.5;pointer-events:none}
+.document-empty{border:1px dashed #cbd8e8;border-radius:11px;padding:22px 16px;text-align:center;background:#f8fbff;color:#61738a;line-height:1.7;font-size:13px}
+@media(max-width:600px){.document-item{align-items:flex-start;flex-direction:column}.document-actions{width:100%}}
+
+/* Portal B khusus karyawan: fitur Admin, aktivasi, dan reset hanya tersedia di Portal A. */
+#activationTab,#adminTab,#activationForm,#adminForm,#passwordResetPanel,#adminDashboard,#forgotPasswordButton{display:none!important}
+
+</style>
+<style id="portal-b-employee-only">
+/* Portal B produksi: hanya antarmuka karyawan. Aktivasi/reset tetap melalui Portal A. */
+#activationTab,#adminTab,#activationForm,#passwordResetPanel,#adminForm,#adminDashboard,#forgotPasswordButton{display:none!important}
 </style>
 </head>
 <body>
 <div class="container">
   <div class="header">
-    <img src="logo%20rpm.png" alt="Logo PT RPM WEDA" class="company-logo">
+    <img src="./logo%20rpm.png" alt="Logo PT RPM WEDA" class="company-logo">
     <h1>PORTAL KARYAWAN</h1>
     <p class="subtitle">PT RPM WEDA</p>
   </div>
@@ -276,7 +283,8 @@ body{padding:8px}
       </div>
     </div>
     <button class="btn" id="employeeLoginButton" type="submit" style="width:100%">LOGIN KARYAWAN</button>
-    <button type="button" id="forgotPasswordButton" class="forgot-password-link">LUPA PASSWORD?</button>
+    <p class="help-text" style="text-align:center;margin-top:14px">Aktivasi akun dan reset password dilakukan melalui <a href="https://payrollrpmweda-svg.github.io/portal-karyawan-rpm-weda/" target="_blank" rel="noopener noreferrer">Portal A</a>.</p>
+    <button type="button" id="forgotPasswordButton" class="forgot-password-link" style="display:none">LUPA PASSWORD?</button>
   </form>
 
   <form id="activationForm" class="hidden">
@@ -382,7 +390,7 @@ body{padding:8px}
   <div id="employeeDashboard" class="dashboard hidden">
     <div class="employee-topbar">
       <div class="employee-brand">
-        <img src="logo%20rpm.png" alt="Logo RPM">
+        <img src="./logo%20rpm.png" alt="Logo RPM">
         <div class="employee-brand-title">PORTAL KARYAWAN<small>RPM WEDA</small></div>
       </div>
       <div class="employee-top-actions">
@@ -431,7 +439,7 @@ body{padding:8px}
 
     <section id="employeeView-salary" class="employee-service-panel hidden">
       <div class="employee-service-head"><h3>SLIP GAJI</h3><button class="employee-back" type="button" data-back-menu>← Menu Utama</button></div>
-      <div class="employee-card"><h3>PENGHASILAN BERSIH TERAKHIR</h3><div id="latestNetPay" class="big-value">Belum tersedia</div><p id="latestNetPayPeriod">Belum ada nominal gaji bersih.</p></div>
+      <div class="employee-card"><h3>TOTAL PENDAPATAN TERAKHIR</h3><div id="latestGrossIncome" class="big-value">Belum tersedia</div></div><div class="employee-card"><h3>TOTAL POTONGAN TERAKHIR</h3><div id="latestDeduction" class="big-value">Belum tersedia</div></div><div class="employee-card"><h3>GAJI BERSIH TERAKHIR</h3><div id="latestNetPay" class="big-value">Belum tersedia</div><p id="latestNetPayPeriod">Belum ada nominal gaji bersih.</p></div>
       <div class="employee-card"><h3>GRAFIK PENGHASILAN BERSIH</h3><p class="dashboard-subtitle">Berdasarkan nominal gaji bersih yang tercatat pada riwayat slip.</p><div id="incomeChart" class="chart-list"><p>Memuat grafik...</p></div></div>
       <h2 class="section-title">RIWAYAT SLIP GAJI</h2><div id="slipList"><div class="empty-slip">Memuat data slip gaji...</div></div>
     </section>
@@ -443,9 +451,7 @@ body{padding:8px}
 
     <section id="employeeView-guide" class="employee-service-panel hidden">
       <div class="employee-service-head"><h3>PANDUAN KARYAWAN</h3><button class="employee-back" type="button" data-back-menu>← Menu Utama</button></div>
-      <p class="help-text">Dokumen resmi dan pedoman kerja yang disediakan oleh perusahaan.</p>
       <div id="daftarDokumenKaryawan" class="document-list"><p>Memuat dokumen panduan...</p></div>
-      <button class="btn btn-secondary" type="button" onclick="muatDokumenKaryawan()">MUAT ULANG DAFTAR</button>
     </section>
 
     <section id="employeeView-contact" class="employee-service-panel hidden">
@@ -459,7 +465,7 @@ body{padding:8px}
     <div class="admin-layout">
       <aside class="admin-sidebar">
         <div class="admin-brand">
-          <img src="logo%20rpm.png" alt="Logo PT Resontolufu Perkasa Mandiri">
+          <img src="./logo%20rpm.png" alt="Logo PT Resontolufu Perkasa Mandiri">
           <span><strong>PORTAL RPM WEDA</strong><small>ADMIN PAYROLL</small></span>
         </div>
         <nav class="admin-nav" aria-label="Menu Admin">
@@ -468,7 +474,6 @@ body{padding:8px}
           <button type="button" data-admin-page="email" onclick="bukaHalamanAdmin('email',this)"><span class="admin-nav-icon">✉</span>Pemberitahuan Email</button>
           <button type="button" data-admin-page="import" onclick="bukaHalamanAdmin('import',this)"><span class="admin-nav-icon">⇩</span>Impor Data Massal</button>
           <button type="button" data-admin-page="announcements" onclick="bukaHalamanAdmin('announcements',this)"><span class="admin-nav-icon">⚑</span>Kelola Pengumuman</button>
-          <button type="button" data-admin-page="documents" onclick="bukaHalamanAdmin('documents',this)"><span class="admin-nav-icon">▤</span>Dokumen Panduan</button>
           <button type="button" data-admin-page="addEmployee" onclick="bukaHalamanAdmin('addEmployee',this)"><span class="admin-nav-icon">♙</span>Tambah Karyawan</button>
           <button type="button" data-admin-page="employees" onclick="bukaHalamanAdmin('employees',this)"><span class="admin-nav-icon">♟</span>Data Karyawan</button>
         </nav>
@@ -537,13 +542,13 @@ body{padding:8px}
     <div class="admin-section admin-page" data-admin-content="import" id="bulkImportAdminSection">
       <h3>UNDUH TEMPLATE & IMPOR DATA MASSAL</h3>
       <div class="sync-info">Unduh template Excel sesuai database, isi datanya, lalu unggah kembali. Sistem menampilkan preview terlebih dahulu. Data tidak akan disimpan sebelum Admin menekan tombol konfirmasi.</div>
-      <div class="form-group"><label for="bulkImportType">Jenis Database</label><select id="bulkImportType"><option value="karyawan">Database karyawan (16 kolom template)</option><option value="rekening">Database Rekening (8 kolom template)</option><option value="gaji">Input Gaji Bersih (5 kolom template)</option></select></div>
+      <div class="form-group"><label for="bulkImportType">Jenis Database</label><select id="bulkImportType"><option value="karyawan">Database karyawan (16 kolom template)</option><option value="rekening">Database Rekening (7 kolom template)</option><option value="gaji">Input Gaji Bersih (5 kolom template)</option></select></div>
       <div class="sync-actions"><button class="btn btn-secondary" type="button" id="downloadImportTemplateButton" onclick="unduhTemplateImporAdmin()">UNDUH TEMPLATE EXCEL</button></div>
       <div class="form-group"><label for="bulkImportFile">Pilih file Excel (.xlsx)</label><input type="file" id="bulkImportFile" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></div>
       <div class="sync-actions"><button class="btn" type="button" id="previewBulkImportButton" onclick="pratinjauImporMassalAdmin()">UNGGAH & LIHAT PREVIEW</button><button class="btn btn-green" type="button" id="confirmBulkImportButton" onclick="konfirmasiImporMassalAdmin()" disabled>KONFIRMASI & PROSES IMPOR</button></div>
       <div id="bulkImportResult" class="sync-result" aria-live="polite"></div>
       <div id="bulkImportPreview"></div>
-      <p class="help-text">Maksimal 1.000 baris per proses. Template Excel: Database karyawan 16 kolom, Database Rekening 8 kolom, dan Input Gaji Bersih 5 kolom (tanpa kolom No). Kolom No pada Google Sheets dibuat otomatis oleh sistem. Nomor ID ganda dan baris tidak valid ditandai dan tidak diproses. Data lama tidak pernah dihapus; sel kosong pada file impor mempertahankan nilai lama.</p>
+      <p class="help-text">Maksimal 1.000 baris per proses. Template Excel mengikuti susunan kolom database: Database karyawan 16 kolom, Database Rekening 7 kolom, dan Input Gaji Bersih 5 kolom (tanpa kolom No). Kolom No pada Google Sheets dibuat otomatis. Kolom tanggal wajib menggunakan format DD/MM/YYYY (contoh: 25/12/2026); tanggal akan disimpan sebagai tanggal, bukan teks. Nomor ID ganda dan baris tidak valid ditandai dan tidak diproses. Data lama tidak dihapus; sel kosong mempertahankan nilai lama.</p>
     </div>
 
     <div class="admin-section admin-page" data-admin-content="announcements" id="announcementAdminSection">
@@ -590,27 +595,6 @@ body{padding:8px}
       </form>
       <div id="announcementAdminMessage" class="help-text">Memuat daftar pengumuman...</div>
       <div id="announcementAdminList"></div>
-    </div>
-
-    <div class="admin-section admin-page" data-admin-content="documents" id="documentAdminSection">
-      <h3>DOKUMEN PANDUAN KARYAWAN</h3>
-      <p class="help-text">Unggah dokumen resmi perusahaan. Dokumen yang tersedia di sini dapat dibuka oleh karyawan melalui menu Panduan Karyawan.</p>
-      <form id="formDokumenPanduan" class="document-upload-form">
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="dokumenJudul">Nama/Judul Dokumen</label>
-            <input id="dokumenJudul" type="text" maxlength="120" placeholder="Contoh: Panduan Keselamatan Kerja" required>
-          </div>
-          <div class="form-group">
-            <label for="dokumenFile">Pilih File (PDF, Word, atau Excel; maksimal 8 MB)</label>
-            <input id="dokumenFile" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" required>
-          </div>
-        </div>
-        <div class="form-actions"><button class="btn btn-green" id="btnUploadDokumen" type="submit">UNGGAH DOKUMEN</button></div>
-      </form>
-      <p id="dokumenAdminMessage" class="help-text" aria-live="polite">Daftar dokumen panduan.</p>
-      <div id="daftarDokumenAdmin" class="document-list"><p>Memuat daftar dokumen...</p></div>
-      <button class="btn btn-secondary" type="button" onclick="muatDokumenAdmin()">MUAT ULANG DAFTAR</button>
     </div>
 
     <div class="admin-section admin-page" data-admin-content="addEmployee">
@@ -692,7 +676,7 @@ body{padding:8px}
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
 let bulkImportPreviewToken=null;
-const API_URL="https://script.google.com/macros/s/AKfycbwF7jBgpm2NUMR9gx9MDRR7uB2RQYY3oGBra5MXpa2LeEZlzPereJBLwqlj_uZLKm9atQ/exec";
+const API_URL="https://portal-b-rpm-weda.payrollrpmweda.workers.dev";
 
 const firebaseConfig={
   apiKey:"AIzaSyD_Xw_FICO4MTWySmd6RJeTq3TH5Q488gQ",
@@ -753,147 +737,6 @@ async function ambilTokenAdmin(){
   return adminIdToken;
 }
 
-/************************************************************
- * DOKUMEN PANDUAN KARYAWAN
- * Fitur tambahan; tidak menggantikan fungsi lama.
- ************************************************************/
-async function muatDokumenAdmin(){
-  const box=document.getElementById("daftarDokumenAdmin");
-  const info=document.getElementById("dokumenAdminMessage");
-  if(!box)return;
-  box.innerHTML="<p>Memuat daftar dokumen...</p>";
-  try{
-    const token=await ambilTokenAdmin();
-    const result=await apiRequest({action:"daftarDokumenPanduanAdmin",idToken:token});
-    renderDokumenPanduan(box,result.dokumen||[],true);
-    if(info)info.textContent="Total dokumen: "+(result.dokumen||[]).length;
-  }catch(error){
-    box.replaceChildren();
-    const message=document.createElement("p");
-    message.className="document-empty";
-    message.textContent=error.message||"Gagal memuat dokumen.";
-    box.appendChild(message);
-    if(info)info.textContent="Gagal memuat dokumen.";
-  }
-}
-
-async function muatDokumenKaryawan(){
-  const box=document.getElementById("daftarDokumenKaryawan");
-  if(!box)return;
-  box.innerHTML="<p>Memuat dokumen panduan...</p>";
-  try{
-    if(!employeeIdToken||Date.now()>=employeeTokenExpiresAt){
-      throw new Error("Sesi login telah berakhir. Silakan login kembali.");
-    }
-    const result=await apiRequest({action:"daftarDokumenPanduanKaryawan",idToken:employeeIdToken});
-    renderDokumenPanduan(box,result.dokumen||[],false);
-  }catch(error){
-    box.replaceChildren();
-    const message=document.createElement("p");
-    message.className="document-empty";
-    message.textContent=error.message||"Gagal memuat dokumen panduan.";
-    box.appendChild(message);
-  }
-}
-
-function renderDokumenPanduan(box,daftar,modeAdmin){
-  box.replaceChildren();
-  if(!Array.isArray(daftar)||daftar.length===0){
-    const empty=document.createElement("div");
-    empty.className="document-empty";
-    empty.textContent="Belum ada dokumen panduan yang tersedia.";
-    box.appendChild(empty);
-    return;
-  }
-  daftar.forEach(function(item){
-    const row=document.createElement("div");
-    row.className="document-item";
-    const detail=document.createElement("div");
-    const title=document.createElement("strong");
-    title.textContent=item.judul||item.namaFile||"Dokumen Panduan";
-    const meta=document.createElement("small");
-    meta.textContent=(item.namaFile||"")+(item.tanggalUpload?" • Diunggah "+item.tanggalUpload:"");
-    detail.append(title,meta);
-    const actions=document.createElement("div");
-    actions.className="document-actions";
-    const link=document.createElement("a");
-    link.href=item.url||"#";
-    link.target="_blank";
-    link.rel="noopener noreferrer";
-    link.textContent="BUKA DOKUMEN";
-    if(!item.url){link.removeAttribute("href");link.setAttribute("aria-disabled","true");}
-    actions.appendChild(link);
-    if(modeAdmin){
-      const del=document.createElement("button");
-      del.type="button";
-      del.className="document-delete";
-      del.textContent="HAPUS";
-      del.addEventListener("click",function(){
-        hapusDokumenPanduan(item.id,item.judul||item.namaFile||"dokumen ini");
-      });
-      actions.appendChild(del);
-    }
-    row.append(detail,actions);
-    box.appendChild(row);
-  });
-}
-
-document.getElementById("formDokumenPanduan").addEventListener("submit",async function(event){
-  event.preventDefault();
-  const input=document.getElementById("dokumenFile");
-  const file=input&&input.files?input.files[0]:null;
-  const judul=document.getElementById("dokumenJudul").value.trim();
-  const info=document.getElementById("dokumenAdminMessage");
-  const button=document.getElementById("btnUploadDokumen");
-  if(!file||!judul){info.textContent="Judul dan file wajib diisi.";return;}
-  if(file.size>8*1024*1024){info.textContent="Ukuran file melebihi batas 8 MB.";return;}
-  const ext=(file.name.split(".").pop()||"").toLowerCase();
-  const allowed=["pdf","doc","docx","xls","xlsx"];
-  if(!allowed.includes(ext)){info.textContent="Format file tidak didukung. Gunakan PDF, Word, atau Excel.";return;}
-  button.disabled=true;
-  button.textContent="MENGUNGGAH...";
-  info.textContent="Sedang mengunggah dokumen ke Google Drive...";
-  try{
-    const base64=await new Promise(function(resolve,reject){
-      const reader=new FileReader();
-      reader.onload=function(){resolve(String(reader.result).split(",")[1]||"");};
-      reader.onerror=function(){reject(new Error("File tidak dapat dibaca."));};
-      reader.readAsDataURL(file);
-    });
-    const token=await ambilTokenAdmin();
-    const result=await apiRequest({
-      action:"unggahDokumenPanduanAdmin",
-      idToken:token,
-      judul:judul,
-      namaFile:file.name,
-      mimeType:file.type||"application/octet-stream",
-      base64:base64
-    });
-    info.textContent=result.message||"Dokumen berhasil diunggah.";
-    this.reset();
-    await muatDokumenAdmin();
-  }catch(error){
-    info.textContent="Gagal mengunggah: "+(error.message||"Terjadi kesalahan.");
-  }finally{
-    button.disabled=false;
-    button.textContent="UNGGAH DOKUMEN";
-  }
-});
-
-async function hapusDokumenPanduan(fileId,nama){
-  if(!fileId)return;
-  if(!window.confirm('Hapus dokumen "'+nama+'" dari daftar panduan?'))return;
-  const info=document.getElementById("dokumenAdminMessage");
-  try{
-    const token=await ambilTokenAdmin();
-    const result=await apiRequest({action:"hapusDokumenPanduanAdmin",idToken:token,fileId:fileId});
-    if(info)info.textContent=result.message||"Dokumen berhasil dihapus.";
-    await muatDokumenAdmin();
-  }catch(error){
-    if(info)info.textContent="Gagal menghapus dokumen: "+(error.message||"Terjadi kesalahan.");
-  }
-}
-
 // Posisi scroll disimpan per halaman agar perpindahan menu tidak menghilangkan posisi baca.
 const posisiScrollAdmin=Object.create(null);
 const posisiScrollKaryawan=Object.create(null);
@@ -936,12 +779,11 @@ function bukaHalamanAdmin(nama,tombol){
   document.querySelectorAll(".admin-nav button[data-admin-page]").forEach(function(item){
     item.classList.toggle("active",item.getAttribute("data-admin-page")===nama);
   });
-  const judul={dashboard:"DASHBOARD ADMIN",sync:"SINKRONISASI SLIP GAJI",email:"PEMBERITAHUAN EMAIL",import:"IMPOR DATA MASSAL",announcements:"KELOLA PENGUMUMAN",documents:"DOKUMEN PANDUAN",addEmployee:"TAMBAH KARYAWAN",employees:"DATA KARYAWAN"};
-  const subjudul={dashboard:"Ringkasan data karyawan dan slip gaji perusahaan.",sync:"Pilih kategori perusahaan dan periode untuk sinkronisasi slip.",email:"Kirim pemberitahuan slip gaji kepada karyawan.",import:"Unggah data menggunakan template Excel.",announcements:"Buat dan kelola pengumuman perusahaan.",documents:"Unggah dan kelola dokumen panduan untuk karyawan.",addEmployee:"Masukkan informasi karyawan baru.",employees:"Cari, lihat, dan kelola data karyawan."};
+  const judul={dashboard:"DASHBOARD ADMIN",sync:"SINKRONISASI SLIP GAJI",email:"PEMBERITAHUAN EMAIL",import:"IMPOR DATA MASSAL",announcements:"KELOLA PENGUMUMAN",addEmployee:"TAMBAH KARYAWAN",employees:"DATA KARYAWAN"};
+  const subjudul={dashboard:"Ringkasan data karyawan dan slip gaji perusahaan.",sync:"Pilih kategori perusahaan dan periode untuk sinkronisasi slip.",email:"Kirim pemberitahuan slip gaji kepada karyawan.",import:"Unggah data menggunakan template Excel.",announcements:"Buat dan kelola pengumuman perusahaan.",addEmployee:"Masukkan informasi karyawan baru.",employees:"Cari, lihat, dan kelola data karyawan."};
   document.getElementById("adminPageTitle").textContent=judul[nama]||"ADMIN RPM WEDA";
   document.getElementById("adminPageSubtitle").textContent=subjudul[nama]||"";
   halamanAdminAktif=nama;
-  if(nama==="documents")muatDokumenAdmin();
   pulihkanPosisiScroll(posisiTujuan);
 }
 
@@ -967,6 +809,31 @@ function clearMessage(){
 }
 function hanyaAngka(input){input.value=input.value.replace(/\D/g,"")}
 
+
+async function muatDokumenKaryawan(){
+  const box=document.getElementById("daftarDokumenKaryawan");
+  if(!box)return;
+  box.replaceChildren();
+  const loading=document.createElement("p");loading.textContent="Memuat dokumen panduan...";box.appendChild(loading);
+  try{
+    if(!employeeIdToken||Date.now()>=employeeTokenExpiresAt)throw new Error("Sesi login telah berakhir. Silakan login kembali.");
+    const result=await apiRequest({action:"daftarDokumenPanduanKaryawan",idToken:employeeIdToken});
+    const daftar=Array.isArray(result.dokumen)?result.dokumen:[];
+    box.replaceChildren();
+    if(!daftar.length){const empty=document.createElement("p");empty.className="document-empty";empty.textContent="Belum ada dokumen panduan yang tersedia.";box.appendChild(empty);return;}
+    daftar.forEach(function(item){
+      const row=document.createElement("div");row.className="document-item";
+      const detail=document.createElement("div");
+      const title=document.createElement("strong");title.textContent=item.judul||item.namaFile||"Dokumen Panduan";
+      const meta=document.createElement("small");meta.textContent=(item.namaFile||"")+(item.tanggalUpload?" • Diunggah "+item.tanggalUpload:"");
+      detail.append(title,meta);
+      const actions=document.createElement("div");actions.className="document-actions";
+      const link=document.createElement("a");link.href=item.url||"#";link.target="_blank";link.rel="noopener noreferrer";link.textContent="BUKA DOKUMEN";
+      if(!item.url){link.removeAttribute("href");link.setAttribute("aria-disabled","true");}
+      actions.appendChild(link);row.append(detail,actions);box.appendChild(row);
+    });
+  }catch(error){box.replaceChildren();const failed=document.createElement("p");failed.className="document-empty";failed.textContent=error.message||"Gagal memuat dokumen panduan.";box.appendChild(failed);}
+}
 
 function tampilkanMenuUtamaKaryawan(){
   const posisiSekarang=bacaPosisiScroll();
@@ -1028,7 +895,7 @@ function tampilkanSambutanKaryawan(namaKaryawan,daftarSlip){
 /************************************************************
  * AKTIVASI AKUN - EMAIL PRIBADI
  ************************************************************/
-const PORTAL_LOGIN_URL="https://payrollrpmweda-svg.github.io/portal-karyawan-rpm-weda/";
+const PORTAL_LOGIN_URL="https://payrollrpmweda-svg.github.io/portal-karyawan-rpm-weda-b/";
 
 async function prosesCallbackAktivasiEmail(){
   const params=new URLSearchParams(window.location.search);
@@ -1467,8 +1334,10 @@ async function muatDashboardKaryawan(){
   document.getElementById("phoneUpdateInfo").textContent="Nomor HP dapat diperbarui melalui ikon edit.";
 
   const gaji=result.gajiBersihTerakhir;
-  document.getElementById("latestNetPay").textContent=gaji?formatRupiah(gaji.gajiBersih):"Belum tersedia";
-  document.getElementById("latestNetPayPeriod").textContent=gaji?"Bulan gaji: "+(gaji.bulanGaji||"-")+" | Periode: "+(gaji.periodeKerja||"-"):"Nominal gaji bersih belum tersedia.";
+  document.getElementById("latestGrossIncome").textContent=gaji&&gaji.totalPendapatan!==null&&gaji.totalPendapatan!==undefined?formatRupiah(gaji.totalPendapatan):"Belum tersedia";
+  document.getElementById("latestDeduction").textContent=gaji&&gaji.totalPotongan!==null&&gaji.totalPotongan!==undefined?formatRupiah(gaji.totalPotongan):"Belum tersedia";
+  document.getElementById("latestNetPay").textContent=gaji&&gaji.gajiBersih!==null&&gaji.gajiBersih!==undefined?formatRupiah(gaji.gajiBersih):"Belum tersedia";
+  document.getElementById("latestNetPayPeriod").textContent=gaji?"Bulan gaji: "+(gaji.bulanGaji||"-")+" | Periode: "+(gaji.periodeKerja||"-"):"Data gaji belum tersedia.";
 
   const rekening=result.rekening||{};
   const bankBox=document.getElementById("bankInformation");
@@ -1582,6 +1451,8 @@ async function muatDaftarSlip(){
 
       const detail=document.createElement("p");
       detail.textContent="Periode kerja: "+(slip.periodeKerja||"-")+" | Dibayar: "+(slip.tanggalDibayar||"-");
+      const breakdown=document.createElement("p");
+      breakdown.textContent="Total pendapatan: "+(slip.totalPendapatan!==null&&slip.totalPendapatan!==undefined?formatRupiah(slip.totalPendapatan):"-")+" | Total potongan: "+(slip.totalPotongan!==null&&slip.totalPotongan!==undefined?formatRupiah(slip.totalPotongan):"-")+" | Gaji bersih: "+(slip.gajiBersih!==null&&slip.gajiBersih!==undefined?formatRupiah(slip.gajiBersih):"-");
 
       const button=document.createElement("button");
       button.className="download-btn";
@@ -1593,6 +1464,7 @@ async function muatDaftarSlip(){
 
       item.appendChild(title);
       item.appendChild(detail);
+      item.appendChild(breakdown);
       item.appendChild(button);
       slipList.appendChild(item);
     });
@@ -1681,6 +1553,8 @@ function logoutKaryawan(){
   document.getElementById("notificationList").replaceChildren();
   document.getElementById("notificationCount").textContent="0";
   document.getElementById("notificationCount").classList.add("hidden");
+  document.getElementById("latestGrossIncome").textContent="Belum tersedia";
+  document.getElementById("latestDeduction").textContent="Belum tersedia";
   document.getElementById("latestNetPay").textContent="Belum tersedia";
   document.getElementById("latestNetPayPeriod").textContent="Belum ada nominal gaji bersih.";
 
@@ -2675,8 +2549,7 @@ async function logoutAdmin(){
   showLogin("admin");
   showMessage("Anda telah keluar dari portal.","success");
 }
-prosesCallbackAktivasiEmail();
-prosesCallbackResetPassword();
+// Aktivasi akun dan reset password hanya dilakukan melalui Portal A.
 
 // ============================================================
 // IMPOR MASSAL DATABASE ADMIN
@@ -2688,8 +2561,8 @@ function unduhTemplateImporAdmin(){
   box.className='sync-result info';
   const templates={
     karyawan:{nama:'Template_Database_Karyawan.xlsx',header:['NIK','Nomor ID','Nama Karyawan','Jabatan','Status','Status Kontrak','Tempat Lahir','Tanggal Lahir','Jenis Kelamin','Nomor HP','DOH','Status Perkawinan','Tanggungan','Nomor BPJS Kesehatan','Nomor BPJS Ketenagakerjaan','Tanggal Berakhir Kontrak']},
-    rekening:{nama:'Template_Database_Rekening.xlsx',header:['NIK','Nomor ID','Nama Karyawan','Nama Bank','Nomor Rekening','Nama Pemilik Rekening','Status Verifikasi','Tanggal Update']},
-    gaji:{nama:'Template_Input_Gaji_Bersih.xlsx',header:['Nomor ID','Periode','Gaji Bersih']}
+    rekening:{nama:'Template_Database_Rekening.xlsx',header:['Nomor ID','Nama Karyawan','Nama Bank','Nomor Rekening','Nama Pemilik Rekening','Status Verifikasi','Tanggal Update']},
+    gaji:{nama:'Template_Input_Gaji_Bersih.xlsx',header:['Nomor ID','Periode','Total Pendapatan','Total Potongan','Gaji Bersih']}
   };
   const config=templates[jenis];
   if(!config){box.textContent='Jenis template tidak dikenal.';return;}
@@ -2707,7 +2580,7 @@ function unduhTemplateImporAdmin(){
     // Dengan demikian Excel tidak menghapus angka 0 di depan saat data diketik.
     const kolomTeks={
       karyawan:[0,1,9,13,14],       // NIK, Nomor ID, Nomor HP, BPJS Kesehatan, BPJS Ketenagakerjaan
-      rekening:[0,1,4],             // NIK, Nomor ID, Nomor Rekening
+      rekening:[0,3],                // Nomor ID, Nomor Rekening
       gaji:[0]                      // Nomor ID
     }[jenis]||[];
     for(let r=1;r<=1000;r++){
@@ -2794,15 +2667,15 @@ async function pratinjauImporMassalAdmin(){
         if(cell.t==='s' || cell.t==='str') rows[i][c]=String(cell.v).trim();
       });
     }
-    const expected={karyawan:16,rekening:8,gaji:3}[jenis];
+    const expected={karyawan:16,rekening:7,gaji:5}[jenis];
     const headerRow=rows[0].map(v=>String(v||'').trim());
     const jumlahHeaderTerisi=headerRow.filter(v=>v!=='').length;
     if(jumlahHeaderTerisi!==expected)throw new Error('Jumlah kolom template tidak sesuai. Template '+document.getElementById('bulkImportType').selectedOptions[0].text+' harus berisi tepat '+expected+' kolom tanpa kolom No. Kolom No dibuat otomatis di Google Sheets.');
     const headers=headerRow.slice(0,expected);
     const templates={
       karyawan:['NIK','Nomor ID','Nama Karyawan','Jabatan','Status','Status Kontrak','Tempat Lahir','Tanggal Lahir','Jenis Kelamin','Nomor HP','DOH','Status Perkawinan','Tanggungan','Nomor BPJS Kesehatan','Nomor BPJS Ketenagakerjaan','Tanggal Berakhir Kontrak'],
-      rekening:['NIK','Nomor ID','Nama Karyawan','Nama Bank','Nomor Rekening','Nama Pemilik Rekening','Status Verifikasi','Tanggal Update'],
-      gaji:['Nomor ID','Periode','Gaji Bersih']
+      rekening:['Nomor ID','Nama Karyawan','Nama Bank','Nomor Rekening','Nama Pemilik Rekening','Status Verifikasi','Tanggal Update'],
+      gaji:['Nomor ID','Periode','Total Pendapatan','Total Potongan','Gaji Bersih']
     };
     if(headers.join('|')!==templates[jenis].join('|'))throw new Error('Header Excel tidak sesuai template '+document.getElementById('bulkImportType').selectedOptions[0].text+'. Unduh template terbaru dan jangan ubah nama/urutan kolom.');
     const data=rows.slice(1)
@@ -2814,7 +2687,7 @@ async function pratinjauImporMassalAdmin(){
         return row;
       });
     if(!data.length)throw new Error('Tidak ada baris data untuk diimpor.');
-    if(data.length>1000)throw new Error('Maksimal 1.000 baris per proses.');
+    if(data.length>500)throw new Error('Maksimal 1.000 baris per proses.');
     const token=await ambilTokenAdmin();
     const result=await apiRequest({action:'pratinjauImporMassalAdmin',idToken:token,jenis:jenis,baris:data});
     bulkImportPreviewToken=result.tokenImpor;
