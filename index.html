@@ -438,10 +438,10 @@ body{padding:8px}
     </section>
 
     <section id="employeeView-salary" class="employee-service-panel hidden">
-      <div class="employee-service-head"><h3>SLIP GAJI</h3><button class="employee-back" type="button" data-back-menu>← Menu Utama</button></div>
-      <div class="employee-card"><h3>TOTAL PENDAPATAN TERAKHIR</h3><div id="latestGrossIncome" class="big-value">Belum tersedia</div></div><div class="employee-card"><h3>TOTAL POTONGAN TERAKHIR</h3><div id="latestDeduction" class="big-value">Belum tersedia</div></div><div class="employee-card"><h3>GAJI BERSIH TERAKHIR</h3><div id="latestNetPay" class="big-value">Belum tersedia</div><p id="latestNetPayPeriod">Belum ada nominal gaji bersih.</p></div>
-      <div class="employee-card"><h3>GRAFIK PENGHASILAN BERSIH</h3><p class="dashboard-subtitle">Berdasarkan nominal gaji bersih yang tercatat pada riwayat slip.</p><div id="incomeChart" class="chart-list"><p>Memuat grafik...</p></div></div>
-      <h2 class="section-title">RIWAYAT SLIP GAJI</h2><div id="slipList"><div class="empty-slip">Memuat data slip gaji...</div></div>
+      <div class="employee-service-head"><h3 id="salaryPeriodTitle">SLIP GAJI PERIODE BELUM TERSEDIA</h3><button class="employee-back" type="button" data-back-menu>← Menu Utama</button></div>
+      <div class="employee-card"><h3>TOTAL PENDAPATAN</h3><div id="latestGrossIncome" class="big-value">Belum tersedia</div></div>
+      <div class="employee-card"><h3>TOTAL POTONGAN</h3><div id="latestDeduction" class="big-value">Belum tersedia</div></div>
+      <div class="employee-card"><h3>GAJI BERSIH</h3><div id="latestNetPay" class="big-value">Belum tersedia</div></div>
     </section>
 
     <section id="employeeView-announcements" class="employee-service-panel hidden">
@@ -1174,7 +1174,6 @@ document.getElementById("employeeForm").addEventListener("submit",async function
     document.getElementById("employeeNameLegacy").textContent=result.karyawan.nama||"";
 
     await muatDashboardKaryawan();
-    await muatDaftarSlip();
     await muatNotifikasiKaryawan();
 
   }catch(error){
@@ -1337,7 +1336,7 @@ async function muatDashboardKaryawan(){
   document.getElementById("latestGrossIncome").textContent=gaji&&gaji.totalPendapatan!==null&&gaji.totalPendapatan!==undefined?formatRupiah(gaji.totalPendapatan):"Belum tersedia";
   document.getElementById("latestDeduction").textContent=gaji&&gaji.totalPotongan!==null&&gaji.totalPotongan!==undefined?formatRupiah(gaji.totalPotongan):"Belum tersedia";
   document.getElementById("latestNetPay").textContent=gaji&&gaji.gajiBersih!==null&&gaji.gajiBersih!==undefined?formatRupiah(gaji.gajiBersih):"Belum tersedia";
-  document.getElementById("latestNetPayPeriod").textContent=gaji?"Bulan gaji: "+(gaji.bulanGaji||"-")+" | Periode: "+(gaji.periodeKerja||"-"):"Data gaji belum tersedia.";
+  document.getElementById("salaryPeriodTitle").textContent=gaji?"SLIP GAJI PERIODE "+(gaji.periodeKerja||gaji.bulanGaji||""):"SLIP GAJI PERIODE BELUM TERSEDIA";
 
   const rekening=result.rekening||{};
   const bankBox=document.getElementById("bankInformation");
@@ -1352,7 +1351,6 @@ async function muatDashboardKaryawan(){
     });
   }
 
-  tampilkanGrafikPenghasilan(Array.isArray(result.riwayatSlip)?result.riwayatSlip:[]);
   tampilkanPengumuman(Array.isArray(result.pengumuman)?result.pengumuman:[]);
 }
 
@@ -1546,17 +1544,14 @@ function logoutKaryawan(){
   document.getElementById("employeeProfile").replaceChildren();
   document.getElementById("bankInformation").replaceChildren();
   document.getElementById("bpjsInformation").replaceChildren();
-  document.getElementById("incomeChart").replaceChildren();
   document.getElementById("employeeAnnouncements").replaceChildren();
   document.getElementById("notificationPanel").classList.add("hidden");
   document.getElementById("notificationBell").setAttribute("aria-expanded","false");
   document.getElementById("notificationList").replaceChildren();
   document.getElementById("notificationCount").textContent="0";
   document.getElementById("notificationCount").classList.add("hidden");
-  document.getElementById("latestGrossIncome").textContent="Belum tersedia";
-  document.getElementById("latestDeduction").textContent="Belum tersedia";
   document.getElementById("latestNetPay").textContent="Belum tersedia";
-  document.getElementById("latestNetPayPeriod").textContent="Belum ada nominal gaji bersih.";
+  document.getElementById("salaryPeriodTitle").textContent="SLIP GAJI PERIODE BELUM TERSEDIA";
 
   showLogin("employee");
   showMessage("Anda telah keluar dari portal.","success");
