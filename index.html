@@ -442,6 +442,10 @@ body{padding:8px}
       <div class="employee-card"><h3>TOTAL PENDAPATAN</h3><div id="latestGrossIncome" class="big-value">Belum tersedia</div></div>
       <div class="employee-card"><h3>TOTAL POTONGAN</h3><div id="latestDeduction" class="big-value">Belum tersedia</div></div>
       <div class="employee-card"><h3>GAJI BERSIH</h3><div id="latestNetPay" class="big-value">Belum tersedia</div></div>
+      <h3 class="section-title">RIWAYAT SLIP GAJI</h3>
+      <div id="slipList">
+        <div class="empty-slip">Pilih menu Slip Gaji untuk memuat riwayat slip.</div>
+      </div>
     </section>
 
     <section id="employeeView-announcements" class="employee-service-panel hidden">
@@ -859,6 +863,7 @@ function bukaLayananKaryawan(nama){
   const panel=document.getElementById("employeeView-"+nama);
   if(panel)panel.classList.remove("hidden");
   halamanKaryawanAktif=nama;
+  if(nama==="salary")muatDaftarSlip();
   if(nama==="guide")muatDokumenKaryawan();
   pulihkanPosisiScroll(posisiTujuan);
 }
